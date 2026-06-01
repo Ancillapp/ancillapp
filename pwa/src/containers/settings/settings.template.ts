@@ -14,7 +14,6 @@ import 'mdui/components/segmented-button.js';
 import 'mdui/components/select.js';
 import 'mdui/components/slider.js';
 import 'mdui/components/switch.js';
-import '../../components/top-app-bar/top-app-bar.component.js';
 import '../../components/ancillapp-icon.component.js';
 
 const SUPPORTS_WAKE_LOCK = 'wakeLock' in navigator;

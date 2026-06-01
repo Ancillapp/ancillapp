@@ -10,7 +10,6 @@ import sharedStyles from '../../shared.styles.scss';
 import styles from './liturgy-viewer.styles.scss';
 import template from './liturgy-viewer.template';
 
-import '@material/mwc-icon-button';
 import '../../components/date-input/date-input.component';
 
 import config from '../../config/default.json';
@@ -20,7 +19,7 @@ import { requiredDateConverter } from '../../helpers/converters';
 import { debounce, toLocalTimeZone } from '../../helpers/utils';
 import { navigateTo } from '../../helpers/router';
 
-const _prayersPromisesCache = new Map<string, Promise<GetLiturgyResult>>();
+const _liturgyCache = new Map<string, Promise<GetLiturgyResult>>();
 
 @customElement('liturgy-viewer')
 export class LiturgyViewer extends localize(withTopAppBar(PageViewElement)) {
@@ -46,8 +45,8 @@ export class LiturgyViewer extends localize(withTopAppBar(PageViewElement)) {
     ) {
       const stringDay = toLocalTimeZone(this.day).toISOString().slice(0, 10);
       const cacheId = `${stringDay}-${this.locale}`;
-      if (!_prayersPromisesCache.has(cacheId)) {
-        _prayersPromisesCache.set(
+      if (!_liturgyCache.has(cacheId)) {
+        _liturgyCache.set(
           cacheId,
           fetch(
             `${config.apiUrl}/holy-masses/liturgy?date=${stringDay}&language=${this.locale}`,
@@ -55,7 +54,7 @@ export class LiturgyViewer extends localize(withTopAppBar(PageViewElement)) {
         );
       }
 
-      this._liturgyPromise = _prayersPromisesCache.get(cacheId)!;
+      this._liturgyPromise = _liturgyCache.get(cacheId)!;
 
       const day = toLocalTimeZone(this.day).toLocaleDateString(this.locale, {
         day: '2-digit',
@@ -101,8 +100,6 @@ export class LiturgyViewer extends localize(withTopAppBar(PageViewElement)) {
             newDay.toString().padStart(2, '0'),
           ].join('/'),
     );
-
-    this.day = detail;
   }, 1000);
 }
 

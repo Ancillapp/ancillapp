@@ -47,6 +47,8 @@ const bottomNavPages: string[] = ['settings', 'info'];
 const navbarPages: string[] = ['home', 'search', 'songs', 'prayers'];
 
 export default function template(this: Shell) {
+  const scrollTarget = this._navbarScrollTarget || this._appContent;
+
   return html`
     ${this._wide
       ? html`
@@ -200,7 +202,7 @@ export default function template(this: Shell) {
           <mdui-navigation-bar
             scroll-behavior="hide"
             scroll-threshold="30"
-            .scrollTarget="${this._navbarScrollTarget || this._appContent}"
+            .scrollTarget="${scrollTarget}"
             value="${this._page}"
             @show="${() => this._updateNavbarOffset(true)}"
             @hide="${() => this._updateNavbarOffset(false)}"
@@ -237,7 +239,7 @@ export default function template(this: Shell) {
         ?active="${this._page === 'home'}"
         ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
-        .scrollTarget="${this._navbarScrollTarget || this._appContent}"
+        .scrollTarget="${scrollTarget}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
       ></home-page>
       <search-page
@@ -269,7 +271,7 @@ export default function template(this: Shell) {
         language="${this._subroute?.[0]}"
         category="${this._subroute?.[1]}"
         number="${this._subroute?.[2]}"
-        .scrollTarget="${this._navbarScrollTarget || this._appContent}"
+        .scrollTarget="${scrollTarget}"
       ></song-viewer>
       <prayers-list
         class="page"
@@ -312,6 +314,7 @@ export default function template(this: Shell) {
         ?active="${this._page === 'holy-mass'}"
         ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
+        .scrollTarget="${scrollTarget}"
         day="${this._subroute?.join('-')}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
       ></liturgy-viewer>
@@ -320,7 +323,7 @@ export default function template(this: Shell) {
         ?active="${this._page === 'settings'}"
         ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
-        .scrollTarget="${this._navbarScrollTarget || this._appContent}"
+        .scrollTarget="${scrollTarget}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
         ?keep-screen-active="${!!this._wakeLockSentinel}"
         @keepscreenactivechange="${this._handleKeepScreenActiveChange}"

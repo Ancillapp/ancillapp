@@ -7,10 +7,13 @@ import { LiturgyColor } from '../../models/holy-mass';
 
 import { LiturgyViewer } from './liturgy-viewer.component';
 import { load, renderWithNewlines } from '../../helpers/directives';
-import { menu } from '../../components/icons';
 import { t } from '@lingui/core/macro';
 
-import '../../components/top-app-bar/top-app-bar.component';
+import 'mdui/components/top-app-bar/top-app-bar.js';
+import 'mdui/components/top-app-bar/top-app-bar-title.js';
+import 'mdui/components/button-icon.js';
+import 'mdui/components/card.js';
+import '../../components/ancillapp-icon.component.js';
 import('../../components/error-box/error-box.component');
 
 const liturgicalColorToHexMap: Record<LiturgyColor, string> = {
@@ -24,7 +27,7 @@ const liturgicalColorToHexMap: Record<LiturgyColor, string> = {
 
 const getLiturgicalColorBackgroundStyle = (
   liturgicalColor: LiturgyColor | undefined,
-): string | undefined =>
+): string =>
   liturgicalColor
     ? [
         'border-color: rgb(var(--mdui-color-outline-variant));',
@@ -38,41 +41,45 @@ export default function template(this: LiturgyViewer) {
   );
 
   return html`
-    <top-app-bar ?drawer-open="${this.drawerOpen}">
-      <mwc-icon-button
-        slot="leadingIcon"
+    <mdui-top-app-bar
+      scroll-behavior="hide"
+      .scrollTarget="${this.scrollTarget}"
+    >
+      <mdui-button-icon
         ?hidden="${!this.showMenuButton}"
         @click="${() => this.dispatchEvent(new CustomEvent('menutoggle'))}"
-        label="${this.localize(t`menu`)}"
+        aria-label="${this.localize(t`menu`)}"
       >
-        ${menu}
-      </mwc-icon-button>
-      <div slot="title">
+        <ancillapp-icon name="menu"></ancillapp-icon>
+      </mdui-button-icon>
+      <mdui-top-app-bar-title>
         ${this.localize(t`liturgyOfTheDay`)} -
         ${toLocalTimeZone(this.day).toLocaleDateString(this.locale, {
           day: '2-digit',
           month: '2-digit',
           year: 'numeric',
         })}
-      </div>
+      </mdui-top-app-bar-title>
       <div
         class="liturgical-color"
         style="${until(liturgicalBackgroundStylePromise, undefined)}"
       ></div>
-    </top-app-bar>
+    </mdui-top-app-bar>
 
-    <date-input
-      label="${this.localize(t`date`)}"
-      set-label="${this.localize(t`set`)}"
-      cancel-label="${this.localize(t`cancel`)}"
-      value="${this.day}"
-      @change="${this._handleDayChange}"
-    ></date-input>
+    <mdui-card class="date-card">
+      <date-input
+        label="${this.localize(t`date`)}"
+        set-label="${this.localize(t`set`)}"
+        cancel-label="${this.localize(t`cancel`)}"
+        .value="${this.day}"
+        @change="${this._handleDayChange}"
+      ></date-input>
+    </mdui-card>
 
     ${load(
       this._liturgyPromise,
       (content) => html`
-        <section>
+        <mdui-card class="liturgy-card">
           ${map(
             content.sections,
             (section) => html`
@@ -99,7 +106,7 @@ export default function template(this: LiturgyViewer) {
               )}
             `,
           )}
-        </section>
+        </mdui-card>
       `,
       (error) => html`
         <div class="error-container">
