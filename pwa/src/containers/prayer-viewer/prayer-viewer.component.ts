@@ -3,12 +3,14 @@ import { customElement, property, state } from 'lit/decorators.js';
 import { updateMetadata } from 'pwa-helpers';
 import { localize } from '../../helpers/localize';
 import { withTopAppBar } from '../../helpers/with-top-app-bar';
+import { navigateTo } from '../../helpers/router';
 import { PageViewElement } from '../page-view-element';
 import {
   cacheAndNetwork,
   type APIResponse,
 } from '../../helpers/cache-and-network';
 import { t } from '@lingui/core/macro';
+import type { Tabs } from 'mdui';
 
 import sharedStyles from '../../shared.styles.scss';
 import styles from './prayer-viewer.styles.scss';
@@ -99,9 +101,6 @@ export class PrayerViewer extends localize(withTopAppBar(PageViewElement)) {
   }
 
   private _setupLanguageTabs() {
-    const prayerDefaultLanguage = this._userLanguagesPriorityArray[0];
-
-    this._selectedPrayerLanguage = prayerDefaultLanguage;
     this._prayerLanguages = Object.entries(this._prayerStatus.data?.title || {})
       .sort(
         ([language1], [language2]) =>
@@ -111,6 +110,18 @@ export class PrayerViewer extends localize(withTopAppBar(PageViewElement)) {
           this._userLanguagesPriorityArray.indexOf(language2 as PrayerLanguage),
       )
       .map(([language]) => language) as PrayerLanguage[];
+    this._selectedPrayerLanguage = this._prayerLanguages[0];
+  }
+
+  protected _handlePrayerLanguageChange({ target }: Event) {
+    const { value } = target as Tabs;
+    if (value) {
+      this._selectedPrayerLanguage = value as PrayerLanguage;
+    }
+  }
+
+  protected _goToPrayersPage() {
+    navigateTo(this.localizeHref('prayers'));
   }
 }
 

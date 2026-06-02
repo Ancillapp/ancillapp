@@ -2,14 +2,17 @@ import { html, nothing } from 'lit';
 import { when } from 'lit/directives/when.js';
 import { PrayerViewer } from './prayer-viewer.component';
 import { renderPrayer } from '../../helpers/directives';
-import { arrowBack } from '../../components/icons';
 import { t } from '@lingui/core/macro';
 import { Prayer } from '../../models/prayer';
 
 import '@material/mwc-snackbar';
-import '@material/mwc-tab-bar';
-import '@material/mwc-tab';
-import '../../components/top-app-bar/top-app-bar.component';
+import 'mdui/components/top-app-bar/top-app-bar.js';
+import 'mdui/components/top-app-bar/top-app-bar-title.js';
+import 'mdui/components/button-icon.js';
+import 'mdui/components/card.js';
+import 'mdui/components/tabs/tabs.js';
+import 'mdui/components/tabs/tab.js';
+import '../../components/ancillapp-icon.component.js';
 import '../../components/share-fab/share-fab.component';
 import('../../components/error-box/error-box.component');
 
@@ -23,35 +26,37 @@ const languagesTranslationMap: Record<keyof Prayer['title'], string> = {
 
 export default function template(this: PrayerViewer) {
   return html`
-    <top-app-bar ?drawer-open="${this.drawerOpen}">
-      <a href="${this.localizeHref('prayers')}" slot="leadingIcon">
-        <mwc-icon-button label="${this.localize(t`back`)}">
-          ${arrowBack}
-        </mwc-icon-button>
-      </a>
-      <div slot="title">
+    <mdui-top-app-bar
+      scroll-behavior="hide"
+      .scrollTarget="${this.scrollTarget}"
+    >
+      <mdui-button-icon
+        @click="${this._goToPrayersPage}"
+        aria-label="${this.localize(t`back`)}"
+      >
+        <ancillapp-icon name="arrowBack"></ancillapp-icon>
+      </mdui-button-icon>
+      <mdui-top-app-bar-title>
         ${this._prayerStatus.data?.title[this._selectedPrayerLanguage] ||
         this.localize(t`loading`)}
-      </div>
+      </mdui-top-app-bar-title>
       ${this._prayerLanguages.length > 1
         ? html`
-            <mwc-tab-bar
-              activeIndex="${this._prayerLanguages.indexOf(
-                this._selectedPrayerLanguage,
-              )}"
+            <mdui-tabs
+              value="${this._selectedPrayerLanguage}"
+              @change="${this._handlePrayerLanguageChange}"
             >
               ${this._prayerLanguages.map(
                 (language) => html`
-                  <mwc-tab
-                    label="${languagesTranslationMap[language]}"
-                    @click="${() => (this._selectedPrayerLanguage = language)}"
-                  ></mwc-tab>
+                  <mdui-tab value="${language}">
+                    ${languagesTranslationMap[language]}
+                  </mdui-tab>
                 `,
               )}
-            </mwc-tab-bar>
+            </mdui-tabs>
           `
         : html`${nothing}`}
-    </top-app-bar>
+    </mdui-top-app-bar>
 
     ${when(
       this._prayerStatus.loading ||
@@ -66,29 +71,27 @@ export default function template(this: PrayerViewer) {
       this._prayerStatus.error && !this._prayerStatus.data?.content,
       () => html`
         <div class="error-container">
-          <error-box .error="${this._prayerStatus.error}"></error-box>
+          <error-box .error="${this._prayerStatus.error!}"></error-box>
         </div>
       `,
     )}
     ${when(
       this._prayerStatus.data?.content,
       () => html`
-        <section
-          class="card ${this._prayerLanguages.length > 1
-            ? 'multilanguage'
-            : ''}"
+        <mdui-card
+          class="${this._prayerLanguages.length > 1 ? 'multilanguage' : ''}"
         >
           ${this._selectedPrayerLanguage in this._prayerStatus.data!.content
             ? renderPrayer(
                 this._prayerStatus.data!.content[this._selectedPrayerLanguage]!,
               )
             : nothing}
-        </section>
+        </mdui-card>
 
         <share-fab
-          title="${this._prayerStatus.data?.title[
+          title="${this._prayerStatus.data!.title[
             this._selectedPrayerLanguage
-          ]}"
+          ] ?? ''}"
           text="${this.localize(t`sharePrayerText`)}"
           url="${window.location.href}"
         ></share-fab>

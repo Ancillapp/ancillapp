@@ -285,6 +285,7 @@ export default function template(this: Shell) {
         ?active="${this._page === 'prayers' && this._subroute.length > 0}"
         ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
+        .scrollTarget="${scrollTarget}"
         prayer="${this._subroute?.[0]}"
       ></prayer-viewer>
       <magazines-index
