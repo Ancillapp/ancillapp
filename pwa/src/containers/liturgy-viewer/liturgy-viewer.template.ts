@@ -1,11 +1,9 @@
 import { html } from 'lit';
 import { map } from 'lit/directives/map.js';
 import { when } from 'lit/directives/when.js';
-import { until } from 'lit/directives/until.js';
 import { toLocalTimeZone } from '../../helpers/utils';
-import { LiturgyColor } from '../../models/holy-mass';
 
-import { LiturgyViewer } from './liturgy-viewer.component';
+import { LiturgyViewer, liturgicalColorMap } from './liturgy-viewer.component';
 import { load, renderWithNewlines } from '../../helpers/directives';
 import { t } from '@lingui/core/macro';
 
@@ -16,30 +14,7 @@ import 'mdui/components/card.js';
 import '../../components/ancillapp-icon.component.js';
 import('../../components/error-box/error-box.component');
 
-const liturgicalColorToHexMap: Record<LiturgyColor, string> = {
-  [LiturgyColor.GREEN]: '#080',
-  [LiturgyColor.VIOLET]: '#7f00ff',
-  [LiturgyColor.ROSE]: '#fbcce7',
-  [LiturgyColor.WHITE]: '#fff',
-  [LiturgyColor.RED]: '#a00',
-  [LiturgyColor.BLACK]: '#000',
-};
-
-const getLiturgicalColorBackgroundStyle = (
-  liturgicalColor: LiturgyColor | undefined,
-): string =>
-  liturgicalColor
-    ? [
-        'border-color: rgb(var(--mdui-color-outline-variant));',
-        `background: ${liturgicalColorToHexMap[liturgicalColor]};`,
-      ].join('')
-    : '';
-
 export default function template(this: LiturgyViewer) {
-  const liturgicalBackgroundStylePromise = this._liturgyPromise.then(
-    ({ color }) => getLiturgicalColorBackgroundStyle(color),
-  );
-
   return html`
     <mdui-top-app-bar
       scroll-behavior="hide"
@@ -61,8 +36,12 @@ export default function template(this: LiturgyViewer) {
         })}
       </mdui-top-app-bar-title>
       <div
-        class="liturgical-color"
-        style="${until(liturgicalBackgroundStylePromise, undefined)}"
+        class="liturgical-color${this._liturgyColor
+          ? ' liturgical-color-visible'
+          : ''}"
+        style="${this._liturgyColor
+          ? `background: ${liturgicalColorMap[this._liturgyColor].bar}`
+          : ''}"
       ></div>
     </mdui-top-app-bar>
 

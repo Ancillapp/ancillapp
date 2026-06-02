@@ -10,7 +10,7 @@ export default function template(this: DateInput) {
     <outlined-input
       type="date"
       label="${this.label}"
-      value="${this.value
+      value="${this.value && isFinite(this.value.valueOf())
         ? toLocalTimeZone(this.value).toISOString().slice(0, 10)
         : null}"
       min="${this.min}"

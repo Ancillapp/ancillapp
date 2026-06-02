@@ -26,14 +26,17 @@ export class DateInput extends LitElement {
   public max = '2100-12-31';
 
   protected _handleDateChange({ detail }: CustomEvent<string>) {
-    const detailAsDate = toLocalTimeZone(new Date(detail));
-
-    if (detailAsDate === this.value) {
+    if (!detail) {
       return;
     }
-
+    const detailAsDate = toLocalTimeZone(new Date(detail));
+    if (!isFinite(detailAsDate.getTime())) {
+      return;
+    }
+    if (detailAsDate.getTime() === this.value?.getTime()) {
+      return;
+    }
     this.value = detailAsDate;
-
     this.dispatchEvent(new CustomEvent('change', { detail: detailAsDate }));
   }
 }
