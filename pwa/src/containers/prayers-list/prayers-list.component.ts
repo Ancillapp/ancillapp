@@ -169,9 +169,7 @@ export class PrayersList extends localize(withTopAppBar(PageViewElement)) {
       }
 
       const firstPrayer =
-        this._prayersContainer!.querySelector<HTMLAnchorElement>(
-          '.songs-batch-container > a',
-        );
+        this._prayersContainer?.querySelector<HTMLElement>('mdui-card');
 
       if (!firstPrayer) {
         return;
@@ -191,7 +189,7 @@ export class PrayersList extends localize(withTopAppBar(PageViewElement)) {
       }`,
     );
 
-    this._prayersContainer!.scrollTo(0, 0);
+    this.scrollTarget?.scrollTo(0, 0);
     await this._refreshPrayers();
   }
 
@@ -236,7 +234,9 @@ export class PrayersList extends localize(withTopAppBar(PageViewElement)) {
       return;
     }
 
-    this._searchInput!.value = '';
+    if (this._searchInput) {
+      this._searchInput.value = '';
+    }
     this._searchTerm = '';
     this._stopSearching();
     await this._refreshPrayers();

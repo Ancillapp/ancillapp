@@ -1,126 +1,135 @@
-import { html, nothing } from 'lit';
+import { html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
+import { when } from 'lit/directives/when.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { PrayersList } from './prayers-list.component';
-import { menu, search, arrowBack } from '../../components/icons.js';
 import { t } from '@lingui/core/macro';
-
-import '@material/mwc-button';
-import '@material/mwc-snackbar';
-import '../../components/top-app-bar/top-app-bar.component';
-import '../../components/unobtrusive-notification/unobtrusive-notification.component';
-import '../../components/loading-button/loading-button.component';
-import '../../components/autosized-fab/autosized-fab.component';
 import { getPrayerDisplayedTitle } from '../../helpers/prayers';
+
+import '@material/mwc-snackbar';
+import 'mdui/components/top-app-bar/top-app-bar.js';
+import 'mdui/components/top-app-bar/top-app-bar-title.js';
+import 'mdui/components/button-icon.js';
+import 'mdui/components/button.js';
+import 'mdui/components/card.js';
+import '../../components/ancillapp-icon.component.js';
+import '../../components/unobtrusive-notification/unobtrusive-notification.component';
 
 export default function template(this: PrayersList) {
   return html`
-    <top-app-bar
-      class="${this._searching ? 'search-mode' : ''}"
-      ?drawer-open="${this.drawerOpen}"
+    <mdui-top-app-bar
+      scroll-behavior="hide"
+      .scrollTarget="${this.scrollTarget}"
     >
-      ${this._searching
-        ? html`
-            <mwc-icon-button
-              slot="leadingIcon"
-              @click="${this._stopSearching}"
-              label="${this.localize(t`back`)}"
-            >
-              ${arrowBack}
-            </mwc-icon-button>
-          `
-        : html`
-            <mwc-icon-button
-              slot="leadingIcon"
-              ?hidden="${!this.showMenuButton}"
-              @click="${() =>
-                this.dispatchEvent(new CustomEvent('menutoggle'))}"
-              label="${this.localize(t`menu`)}"
-            >
-              ${menu}
-            </mwc-icon-button>
-            <mwc-icon-button
-              slot="trailingIcon"
-              @click="${this._startSearching}"
-              label="${this.localize(t`search`)}"
-            >
-              ${search}
-            </mwc-icon-button>
-          `}
-      <div slot="title" ?hidden="${this._searching}">
-        ${this.localize(t`prayers`)}
-      </div>
-      <input
-        id="search-input"
-        type="search"
-        slot="title"
-        placeholder="${this.localize(t`search`)}"
-        ?hidden="${!this._searching}"
-        @keydown="${this._handleSearchKeyDown}"
-        @input="${this._handleSearch}"
-        value="${this._searchTerm}"
-        autofocus
-        aria-label="${this.localize(t`search`)}"
-      />
-    </top-app-bar>
+      <mdui-button-icon
+        ?hidden="${!this._searching && !this.showMenuButton}"
+        @click="${this._searching
+          ? this._stopSearching
+          : () => this.dispatchEvent(new CustomEvent('menutoggle'))}"
+        aria-label="${this._searching
+          ? this.localize(t`back`)
+          : this.localize(t`menu`)}"
+      >
+        <ancillapp-icon
+          name="${this._searching ? 'arrowBack' : 'menu'}"
+        ></ancillapp-icon>
+      </mdui-button-icon>
+      ${when(
+        this._searching,
+        () => html`
+          <input
+            id="search-input"
+            type="search"
+            placeholder="${this.localize(t`search`)}"
+            .value="${this._searchTerm}"
+            @keydown="${this._handleSearchKeyDown}"
+            @input="${this._handleSearch}"
+            autofocus
+            aria-label="${this.localize(t`search`)}"
+          />
+        `,
+        () => html`
+          <mdui-top-app-bar-title>
+            ${this.localize(t`prayers`)}
+          </mdui-top-app-bar-title>
+          <mdui-button-icon
+            @click="${this._startSearching}"
+            aria-label="${this.localize(t`search`)}"
+          >
+            <ancillapp-icon name="search"></ancillapp-icon>
+          </mdui-button-icon>
+        `,
+      )}
+    </mdui-top-app-bar>
 
-    <unobtrusive-notification ?hidden="${!this._needPrayersDownloadPermission}">
-      ${this.localize(t`prayersDownload`)}
-      <mwc-button
-        slot="actions"
-        @click="${() => this._updatePrayersDownloadPermission('never')}"
-        ?disabled="${this._downloadingPrayers}"
-        label="${this.localize(t`dontAskAnymore`)}"
-        dense
-      ></mwc-button>
-      <mwc-button
-        slot="actions"
-        @click="${() => this._updatePrayersDownloadPermission('no')}"
-        ?disabled="${this._downloadingPrayers}"
-        label="${this.localize(t`noThanks`)}"
-        dense
-      ></mwc-button>
-      <loading-button
-        slot="actions"
-        @click="${() => this._updatePrayersDownloadPermission('yes')}"
-        ?loading="${this._downloadingPrayers}"
-        label="${this.localize(t`sure`)}"
-        dense
-      ></loading-button>
-    </unobtrusive-notification>
-
-    ${this._prayersStatus.loading || !this._prayersStatus.data
-      ? html`
-          <div class="loading-container">
-            <loading-spinner></loading-spinner>
-          </div>
-        `
-      : html`
-          <div class="prayers-container">
-            ${this._displayedPrayers.length < 1
-              ? html`<p>${this.localize(t`noResults`)}</p>`
-              : html`${nothing}`}
-            ${repeat(
-              this._displayedPrayers,
-              ({ slug }) => slug,
-              (prayer) => html`
-                <a
-                  href="${this.localizeHref('prayers', prayer.slug)}"
-                  class="prayer"
-                  @click="${this._handlePrayerClick}"
-                >
-                  <div class="image">${unsafeHTML(prayer.image)}</div>
-                  <div class="title">
-                    ${getPrayerDisplayedTitle(
-                      prayer,
-                      this._userLanguagesPriorityArray,
-                    )}
-                  </div>
-                </a>
-              `,
-            )}
-          </div>
-        `}
+    ${when(
+      this._needPrayersDownloadPermission,
+      () => html`
+        <unobtrusive-notification color="prayers">
+          ${this.localize(t`prayersDownload`)}
+          <mdui-button
+            slot="actions"
+            variant="text"
+            @click="${() => this._updatePrayersDownloadPermission('never')}"
+            ?disabled="${this._downloadingPrayers}"
+          >
+            ${this.localize(t`dontAskAnymore`)}
+          </mdui-button>
+          <mdui-button
+            slot="actions"
+            variant="text"
+            @click="${() => this._updatePrayersDownloadPermission('no')}"
+            ?disabled="${this._downloadingPrayers}"
+          >
+            ${this.localize(t`noThanks`)}
+          </mdui-button>
+          <mdui-button
+            slot="actions"
+            variant="filled"
+            @click="${() => this._updatePrayersDownloadPermission('yes')}"
+            ?loading="${this._downloadingPrayers}"
+          >
+            ${this.localize(t`sure`)}
+          </mdui-button>
+        </unobtrusive-notification>
+      `,
+    )}
+    ${when(
+      this._prayersStatus.loading || !this._prayersStatus.data,
+      () => html`
+        <div class="loading-container">
+          <loading-spinner></loading-spinner>
+        </div>
+      `,
+      () => html`
+        <div class="prayers-container">
+          ${when(
+            this._displayedPrayers.length < 1,
+            () => html`<p>${this.localize(t`noResults`)}</p>`,
+          )}
+          ${repeat(
+            this._displayedPrayers,
+            ({ slug }) => slug,
+            (prayer) => html`
+              <mdui-card
+                clickable
+                href="${this.localizeHref('prayers', prayer.slug)}"
+                class="prayer"
+                @click="${this._handlePrayerClick}"
+              >
+                <div class="image">${unsafeHTML(prayer.image)}</div>
+                <div class="title">
+                  ${getPrayerDisplayedTitle(
+                    prayer,
+                    this._userLanguagesPriorityArray,
+                  )}
+                </div>
+              </mdui-card>
+            `,
+          )}
+        </div>
+      `,
+    )}
 
     <mwc-snackbar
       leading

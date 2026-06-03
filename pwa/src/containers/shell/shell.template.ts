@@ -279,6 +279,7 @@ export default function template(this: Shell) {
         ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
+        .scrollTarget="${scrollTarget}"
       ></prayers-list>
       <prayer-viewer
         class="page"

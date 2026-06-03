@@ -1,5 +1,7 @@
-section {
+mdui-card {
+  width: 100%;
   padding: 1rem 2rem;
+  --shape-corner: var(--mdui-shape-corner-extra-large);
 
   > div {
     display: flex;
@@ -13,20 +15,32 @@ section {
       flex-direction: row;
       align-items: center;
     }
+  }
+}
 
-    ::slotted(mwc-button),
-    ::slotted(loading-button),
-    ::slotted(mdui-button) {
-      --mdc-theme-primary: rgb(var(--mdui-color-on-surface-variant));
-      --mdui-color-primary: var(--mdui-color-on-primary-container);
-    }
+@each $color
+  in (
+    primary,
+    secondary,
+    tertiary,
+    songs,
+    prayers,
+    breviary,
+    holy-mass,
+    magazines
+  )
+{
+  :host([color='#{$color}']) mdui-card {
+    background: rgb(var(--mdui-color-#{$color}-container));
+    color: rgb(var(--mdui-color-on-#{$color}-container));
 
-    ::slotted(mwc-button:last-child),
-    ::slotted(loading-button:last-child),
-    ::slotted(mdui-button:last-child) {
-      --mdc-theme-primary: rgb(var(--mdui-color-tertiary));
-      --mdui-color-primary: var(--mdui-color-on-primary-container);
-      font-weight: 700;
+    > div ::slotted(mdui-button) {
+      --mdui-color-primary: var(--mdui-color-#{$color});
+      --mdui-color-on-primary: var(--mdui-color-on-#{$color});
+      --mdui-color-primary-container: var(--mdui-color-#{$color}-container);
+      --mdui-color-on-primary-container: var(
+        --mdui-color-on-#{$color}-container
+      );
     }
   }
 }
