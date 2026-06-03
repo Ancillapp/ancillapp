@@ -36,7 +36,8 @@ const pagesTranslations = {
 
 const topNavPages: string[] = [
   'home',
-  'breviary',
+  // TODO
+  // 'breviary',
   'songs',
   'prayers',
   'holy-mass',
