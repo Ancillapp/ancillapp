@@ -35,3 +35,4 @@ export const remove = svg`<svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h
 export const external = svg`<svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>`;
 export const close = svg`<svg viewBox="0 -960 960 960"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224z"/></svg>`;
 export const dropdown = svg`<svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/></svg>`;
+export const error = svg`<svg viewBox="0 0 24 24"><path d="M11 15h2v2h-2zm0-8h2v6h-2zm1-5a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16"/></svg>`;

@@ -21,6 +21,9 @@ export class UnobtrusiveNotification extends LitElement {
     | 'breviary'
     | 'holy-mass'
     | 'magazines' = 'primary';
+
+  @property({ type: String })
+  public icon?: string;
 }
 
 declare global {

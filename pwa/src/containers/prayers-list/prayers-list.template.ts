@@ -13,7 +13,8 @@ import 'mdui/components/button-icon.js';
 import 'mdui/components/button.js';
 import 'mdui/components/card.js';
 import '../../components/ancillapp-icon.component.js';
-import '../../components/unobtrusive-notification/unobtrusive-notification.component';
+import '../../components/unobtrusive-notification/unobtrusive-notification.component.js';
+import '../../components/error-box/error-box.component.js';
 
 export default function template(this: PrayersList) {
   return html`
@@ -63,9 +64,9 @@ export default function template(this: PrayersList) {
     </mdui-top-app-bar>
 
     ${when(
-      this._needPrayersDownloadPermission,
+      this._needPrayersDownloadPermission && this._prayersStatus.data?.length,
       () => html`
-        <unobtrusive-notification color="prayers">
+        <unobtrusive-notification icon="prayersActive" color="prayers">
           ${this.localize(t`prayersDownload`)}
           <mdui-button
             slot="actions"
@@ -95,12 +96,23 @@ export default function template(this: PrayersList) {
       `,
     )}
     ${when(
-      this._prayersStatus.loading || !this._prayersStatus.data,
+      this._prayersStatus.loading,
       () => html`
         <div class="loading-container">
           <loading-spinner></loading-spinner>
         </div>
       `,
+    )}
+    ${when(
+      this._prayersStatus.error && !this._prayersStatus.data?.length,
+      () => html`
+        <div class="error-container">
+          <error-box .error="${this._prayersStatus.error!}"></error-box>
+        </div>
+      `,
+    )}
+    ${when(
+      !this._prayersStatus.loading && !this._prayersStatus.error,
       () => html`
         <div class="prayers-container">
           ${when(

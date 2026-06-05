@@ -3,23 +3,24 @@ import { choose } from 'lit/directives/choose.js';
 import { t } from '@lingui/core/macro';
 import { ErrorBox } from './error-box.component';
 
-import '@material/mwc-button';
+import 'mdui/components/button.js';
 import '../unobtrusive-notification/unobtrusive-notification.component';
 
 export default function template(this: ErrorBox) {
   return html`
-    <unobtrusive-notification>
+    <unobtrusive-notification icon="error" color="tertiary">
       ${choose(
         this.error.message,
         [['Failed to fetch', () => this.localize(t`offlineError`)]],
         () => this.localize(t`unexpectedError`),
       )}
-      <mwc-button
+      <mdui-button
         slot="actions"
+        variant="filled"
         @click="${() => window.location.reload()}"
-        label="${this.localize(t`tryAgain`)}"
-        dense
-      ></mwc-button>
+      >
+        ${this.localize(t`tryAgain`)}
+      </mdui-button>
     </unobtrusive-notification>
   `;
 }

@@ -6,7 +6,8 @@ unobtrusive-notification {
   margin: 2rem 2rem 0;
 }
 
-.loading-container {
+.loading-container,
+.error-container {
   flex: 1;
   display: flex;
   align-items: center;

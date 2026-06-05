@@ -3,6 +3,13 @@ mdui-card {
   padding: 1rem 2rem;
   --shape-corner: var(--mdui-shape-corner-extra-large);
 
+  > ancillapp-icon {
+    display: inline-flex;
+    margin-inline-end: 0.5rem;
+    vertical-align: middle;
+    font-size: 2rem;
+  }
+
   > div {
     display: flex;
     flex-direction: column;
