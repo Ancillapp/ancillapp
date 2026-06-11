@@ -71,9 +71,8 @@ export default function template(this: MagazinesList) {
       <div slot="title">${magazineType}</div>
     </top-app-bar>
 
-    <unobtrusive-notification
-      ?hidden="${!this._needUserNotificationsPermission}"
-    >
+    <unobtrusive-notification icon="magazinesActive" color="magazines">
+      ?hidden="${!this._needUserNotificationsPermission}" >
       ${this.localize(t`newMagazineNotification ${magazineType}`)}
       <mwc-button
         slot="actions"

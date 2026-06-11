@@ -12,6 +12,7 @@ import 'mdui/components/button-icon.js';
 import 'mdui/components/card.js';
 import 'mdui/components/tabs/tabs.js';
 import 'mdui/components/tabs/tab.js';
+import '../../components/top-app-bar/top-app-bar.component.js';
 import '../../components/ancillapp-icon.component.js';
 import '../../components/share-fab/share-fab.component';
 import('../../components/error-box/error-box.component');
@@ -26,7 +27,7 @@ const languagesTranslationMap: Record<keyof Prayer['title'], string> = {
 
 export default function template(this: PrayerViewer) {
   return html`
-    <mdui-top-app-bar
+    <!-- <mdui-top-app-bar
       scroll-behavior="hide"
       .scrollTarget="${this.scrollTarget}"
     >
@@ -38,25 +39,25 @@ export default function template(this: PrayerViewer) {
       </mdui-button-icon>
       <mdui-top-app-bar-title>
         ${this._prayerStatus.data?.title[this._selectedPrayerLanguage] ||
-        this.localize(t`loading`)}
+    this.localize(t`loading`)}
       </mdui-top-app-bar-title>
       ${this._prayerLanguages.length > 1
-        ? html`
-            <mdui-tabs
-              value="${this._selectedPrayerLanguage}"
-              @change="${this._handlePrayerLanguageChange}"
-            >
-              ${this._prayerLanguages.map(
-                (language) => html`
-                  <mdui-tab value="${language}">
-                    ${languagesTranslationMap[language]}
-                  </mdui-tab>
-                `,
-              )}
-            </mdui-tabs>
-          `
-        : html`${nothing}`}
-    </mdui-top-app-bar>
+      ? html`
+          <mdui-tabs
+            value="${this._selectedPrayerLanguage}"
+            @change="${this._handlePrayerLanguageChange}"
+          >
+            ${this._prayerLanguages.map(
+              (language) => html`
+                <mdui-tab value="${language}">
+                  ${languagesTranslationMap[language]}
+                </mdui-tab>
+              `,
+            )}
+          </mdui-tabs>
+        `
+      : html`${nothing}`}
+    </mdui-top-app-bar> -->
 
     ${when(
       this._prayerStatus.loading ||
