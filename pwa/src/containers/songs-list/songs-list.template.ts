@@ -1,13 +1,7 @@
 import { html } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
+import { when } from 'lit/directives/when.js';
 import { SongsList } from './songs-list.component';
-import {
-  menu,
-  search,
-  arrowBack,
-  dialpad,
-  notes,
-  filter,
-} from '../../components/icons';
 import { t } from '@lingui/core/macro';
 import {
   SongCategory,
@@ -15,12 +9,15 @@ import {
   SongMacroCategory,
 } from '../../models/song';
 
-import '@material/mwc-button';
-import '@material/mwc-snackbar';
-import '@material/mwc-dialog';
-import '../../components/top-app-bar/top-app-bar.component';
+import 'mdui/components/top-app-bar/top-app-bar.js';
+import 'mdui/components/top-app-bar/top-app-bar-title.js';
+import 'mdui/components/button-icon.js';
+import 'mdui/components/button.js';
+import 'mdui/components/dialog.js';
+import 'mdui/components/snackbar.js';
+import '../../components/ancillapp-icon.component.js';
+import '../../components/top-app-bar/top-app-bar.component.js';
 import '../../components/unobtrusive-notification/unobtrusive-notification.component';
-import '../../components/loading-button/loading-button.component';
 import '../../components/autosized-fab/autosized-fab.component';
 import '../../components/outlined-select/outlined-select.component';
 
@@ -31,90 +28,95 @@ const optionSeparator = html`<option disabled>━━━━━━━━━━</op
 
 export default function template(this: SongsList) {
   return html`
-    <top-app-bar
-      class="${this._searching ? 'search-mode' : ''}"
-      ?drawer-open="${this.drawerOpen}"
+    <mdui-top-app-bar
+      scroll-behavior="hide"
+      .scrollTarget="${this._songsContainer}"
     >
-      ${this._searching
-        ? html`
-            <mwc-icon-button
-              slot="leadingIcon"
-              @click="${this._stopSearching}"
-              label="${this.localize(t`back`)}"
-            >
-              ${arrowBack}
-            </mwc-icon-button>
-            <mwc-icon-button
-              id="keyboard-type-switch"
-              slot="trailingIcon"
-              @click="${this._handleKeyboardTypeSwitch}"
-              label="${this._numericOnly
-                ? this.localize(t`switchToTextKeyboard`)
-                : this.localize(t`switchToNumericKeyboard`)}"
-            >
-              ${this._numericOnly ? dialpad : notes}
-            </mwc-icon-button>
-          `
-        : html`
-            <mwc-icon-button
-              slot="leadingIcon"
-              ?hidden="${!this.showMenuButton}"
-              @click="${() =>
-                this.dispatchEvent(new CustomEvent('menutoggle'))}"
-              label="${this.localize(t`menu`)}"
-            >
-              ${menu}
-            </mwc-icon-button>
-            <mwc-icon-button
-              slot="trailingIcon"
-              @click="${this._startSearching}"
-              label="${this.localize(t`search`)}"
-            >
-              ${search}
-            </mwc-icon-button>
-          `}
-      <div slot="title" ?hidden="${this._searching}">
-        ${this.localize(t`songs`)}
-      </div>
-      <input
-        id="search-input"
-        type="search"
-        slot="title"
-        placeholder="${this.localize(t`search`)}"
-        inputmode="${this._numericOnly ? 'numeric' : 'text'}"
-        ?hidden="${!this._searching}"
-        @keydown="${this._handleSearchKeyDown}"
-        @input="${this._handleSearch}"
-        value="${this._searchTerm}"
-        autofocus
-        aria-label="${this.localize(t`search`)}"
-      />
-    </top-app-bar>
+      <mdui-button-icon
+        ?hidden="${!this._searching && !this.showMenuButton}"
+        @click="${this._searching
+          ? this._stopSearching
+          : () => this.dispatchEvent(new CustomEvent('menutoggle'))}"
+        aria-label="${this._searching
+          ? this.localize(t`back`)
+          : this.localize(t`menu`)}"
+      >
+        <ancillapp-icon
+          name="${this._searching ? 'arrowBack' : 'menu'}"
+        ></ancillapp-icon>
+      </mdui-button-icon>
+      ${when(
+        this._searching,
+        () => html`
+          <input
+            id="search-input"
+            type="search"
+            placeholder="${this.localize(t`search`)}"
+            .value="${this._searchTerm}"
+            inputmode="${this._numericOnly ? 'numeric' : 'text'}"
+            @keydown="${this._handleSearchKeyDown}"
+            @input="${this._handleSearch}"
+            autofocus
+            aria-label="${this.localize(t`search`)}"
+          />
+        `,
+        () => html`
+          <mdui-top-app-bar-title>
+            ${this.localize(t`songs`)}
+          </mdui-top-app-bar-title>
+          <mdui-button-icon
+            @click="${this._startSearching}"
+            aria-label="${this.localize(t`search`)}"
+          >
+            <ancillapp-icon name="search"></ancillapp-icon>
+          </mdui-button-icon>
+        `,
+      )}
+      <mdui-button-icon
+        id="keyboard-type-switch"
+        @click="${this._handleKeyboardTypeSwitch}"
+        aria-label="${this._numericOnly
+          ? this.localize(t`switchToTextKeyboard`)
+          : this.localize(t`switchToNumericKeyboard`)}"
+      >
+        <ancillapp-icon
+          name="${this._numericOnly ? 'dialpad' : 'notes'}"
+        ></ancillapp-icon>
+      </mdui-button-icon>
+    </mdui-top-app-bar>
 
-    <unobtrusive-notification ?hidden="${!this._needSongsDownloadPermission}">
-      ${this.localize(t`songsDownload`)}
-      <mwc-button
-        slot="actions"
-        @click="${() => this._updateSongsDownloadPermission('never')}"
-        ?disabled="${this._downloadingSongs}"
-        label="${this.localize(t`dontAskAnymore`)}"
-        dense
-      ></mwc-button>
-      <mwc-button
-        slot="actions"
-        @click="${() => this._updateSongsDownloadPermission('no')}"
-        ?disabled="${this._downloadingSongs}"
-        label="${this.localize(t`noThanks`)}"
-        dense
-      ></mwc-button>
-      <loading-button
-        slot="actions"
-        @click="${() => this._updateSongsDownloadPermission('yes')}"
-        ?loading="${this._downloadingSongs}"
-        label="${this.localize(t`sure`)}"
-        dense
-      ></loading-button>
-    </unobtrusive-notification>
+    ${when(
+      this._needSongsDownloadPermission && this._songsStatus.data?.length,
+      () => html`
+        <unobtrusive-notification icon="songsActive" color="songs">
+          ${this.localize(t`songsDownload`)}
+          <mdui-button
+            slot="actions"
+            variant="text"
+            @click="${() => this._updateSongsDownloadPermission('never')}"
+            ?disabled="${this._downloadingSongs}"
+          >
+            ${this.localize(t`dontAskAnymore`)}
+          </mdui-button>
+          <mdui-button
+            slot="actions"
+            variant="text"
+            @click="${() => this._updateSongsDownloadPermission('no')}"
+            ?disabled="${this._downloadingSongs}"
+          >
+            ${this.localize(t`noThanks`)}
+          </mdui-button>
+          <mdui-button
+            slot="actions"
+            variant="filled"
+            @click="${() => this._updateSongsDownloadPermission('yes')}"
+            ?loading="${this._downloadingSongs}"
+          >
+            ${this.localize(t`sure`)}
+          </mdui-button>
+        </unobtrusive-notification>
+      `,
+    )}
 
     <div class="songs-container">
       <div class="loading-container">
@@ -122,8 +124,10 @@ export default function template(this: SongsList) {
       </div>
     </div>
 
-    <mwc-dialog
-      heading="${this.localize(t`setFilters`)}"
+    <mdui-dialog
+      headline="${this.localize(t`setFilters`)}"
+      close-on-esc
+      close-on-overlay-click
       ?open="${this._filtersDialogOpen}"
       @closed="${() => (this._filtersDialogOpen = false)}"
     >
@@ -152,7 +156,7 @@ export default function template(this: SongsList) {
             <outlined-select
               id="category"
               @change=${this._handleCategoryFilter}
-              value="${this._selectedCategory}"
+              value="${ifDefined(this._selectedCategory)}"
             >
               <option value="">-</option>
               ${optionSeparator}
@@ -278,22 +282,24 @@ export default function template(this: SongsList) {
           </li>
         </ul>
       </div>
-      <mwc-button dialogAction="close" slot="primaryAction">
-        ${this.localize(t`close`)}
-      </mwc-button>
-    </mwc-dialog>
+      <mdui-button
+        slot="action"
+        variant="text"
+        @click="${() => (this._filtersDialogOpen = false)}"
+        >${this.localize(t`close`)}</mdui-button
+      >
+    </mdui-dialog>
 
     <autosized-fab
-      label="${this.localize(t`filters`)}"
+      label="${this.localize(t`filter`)}"
+      .scrollTarget="${this._songsContainer ?? null}"
       @click="${() => (this._filtersDialogOpen = true)}"
+      icon="filter"
     >
-      ${filter}
     </autosized-fab>
 
-    <mwc-snackbar
-      leading
-      ?open="${this._songsStatus.refreshing}"
-      labelText="${this.localize(t`syncInProgress`)}"
-    ></mwc-snackbar>
+    <mdui-snackbar ?open="${this._songsStatus.refreshing}"
+      >${this.localize(t`syncInProgress`)}</mdui-snackbar
+    >
   `;
 }
