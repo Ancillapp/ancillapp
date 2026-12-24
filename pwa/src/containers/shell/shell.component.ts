@@ -1,11 +1,5 @@
 import { LitElement, PropertyValues } from 'lit';
-import {
-  customElement,
-  property,
-  query,
-  queryAll,
-  state,
-} from 'lit/decorators.js';
+import { customElement, property, query, state } from 'lit/decorators.js';
 import { installMediaQueryWatcher } from 'pwa-helpers';
 import { localize, SupportedLocale } from '../../helpers/localize';
 import { localizedPages } from '../../helpers/localization';
@@ -17,7 +11,7 @@ import sharedStyles from '../../shared.styles.scss';
 import styles from './shell.styles.scss';
 import template from './shell.template';
 
-import type { Drawer } from '@material/mwc-drawer';
+import type { NavigationBar } from 'mdui';
 
 @customElement('ancillapp-shell')
 export class Shell extends localize(LitElement) {
@@ -25,11 +19,10 @@ export class Shell extends localize(LitElement) {
 
   protected render = template;
 
-  @property({ type: Boolean, reflect: true, attribute: 'drawer-shrinked' })
-  public drawerShrinked = false;
-
+  // Empty until the router resolves the first page: if the value changes while
+  // MDUI's navigation bar is still initializing, the bar restores the old one
   @property({ type: String })
-  protected _page = 'home';
+  protected _page = '';
 
   @property({ type: Array })
   protected _subroute: string[] = [];
@@ -49,8 +42,8 @@ export class Shell extends localize(LitElement) {
   @property({ type: Object })
   protected _wakeLockSentinel: WakeLockSentinel | null = null;
 
-  @query('mwc-drawer')
-  private _drawer!: Drawer;
+  @query('mdui-navigation-bar')
+  private _navigationBar?: NavigationBar;
 
   @query('#app-content')
   protected _appContent!: HTMLElement;
@@ -58,23 +51,21 @@ export class Shell extends localize(LitElement) {
   @query('search-content')
   protected _searchContent?: SearchContent;
 
-  @queryAll('.page')
-  declare private _pages: { scrollTarget: HTMLElement }[];
-
   constructor() {
     super();
     this._observeForThemeChanges();
 
-    if (window.matchMedia('(min-width: 48rem)').matches) {
-      get<boolean>('drawerShrinked').then((drawerOpened) =>
-        this._updateDrawerShrinkState(drawerOpened),
-      );
-    }
+    installMediaQueryWatcher('(min-width: 48rem)', async (matches) => {
+      this._wide = matches;
+      this._drawerOpened = false;
 
-    installMediaQueryWatcher(
-      '(min-width: 48rem)',
-      (matches) => (this._wide = matches),
-    );
+      // The navigation rail keeps the state chosen by the user
+      const drawerShrinked = await get<boolean>('drawerShrinked');
+
+      if (this._wide && drawerShrinked === false) {
+        this._drawerOpened = true;
+      }
+    });
 
     this._setupWakeLockSentinel();
   }
@@ -113,8 +104,14 @@ export class Shell extends localize(LitElement) {
   protected updated(changedProperties: PropertyValues) {
     super.updated(changedProperties);
 
-    if (changedProperties.has('_page')) {
+    if (changedProperties.has('_page') || changedProperties.has('_subroute')) {
       this._navbarScrollTarget = null;
+      this._appContent.scrollTop = 0;
+
+      if (this._navigationBar) {
+        this._navigationBar.hide = false;
+        this._updateNavbarOffset(true);
+      }
     }
 
     if (changedProperties.has('_wide')) {
@@ -173,19 +170,15 @@ export class Shell extends localize(LitElement) {
     )!;
 
     const themeColorUpdateCallback = () =>
-      (themeColor.content = getComputedStyle(document.body).getPropertyValue(
-        '--ancillapp-top-app-bar-background',
-      ));
+      (themeColor.content = `rgb(${getComputedStyle(
+        document.body,
+      ).getPropertyValue('--mdui-color-surface')})`);
 
-    const observer = new MutationObserver((mutations) =>
-      mutations.forEach(({ attributeName }) => {
-        if (attributeName === 'data-theme') {
-          themeColorUpdateCallback();
-        }
-      }),
-    );
+    const observer = new MutationObserver(themeColorUpdateCallback);
 
-    observer.observe(document.body, { attributes: true });
+    observer.observe(document.body, { attributeFilter: ['data-theme'] });
+    // The liturgy page changes the color scheme by adding a class to the root
+    observer.observe(document.documentElement, { attributeFilter: ['class'] });
 
     installMediaQueryWatcher(
       '(prefers-color-scheme: dark)',
@@ -297,20 +290,19 @@ export class Shell extends localize(LitElement) {
   }
 
   protected _updateDrawerOpenState(opened: boolean) {
-    if (opened !== this._drawerOpened) {
-      this._drawerOpened = opened;
+    if (opened === this._drawerOpened) {
+      return;
+    }
+
+    this._drawerOpened = opened;
+
+    if (this._wide) {
+      set('drawerShrinked', !opened);
     }
   }
 
-  protected _onSearchDialogOpen() {
-    this.updateComplete.then(() => this._searchContent?.focusSearchField());
-  }
-
-  protected async _updateDrawerShrinkState(shrinked: boolean) {
-    if (shrinked !== this.drawerShrinked) {
-      this.drawerShrinked = shrinked;
-      await set('drawerShrinked', shrinked);
-    }
+  protected _onSearchDialogOpened() {
+    this._searchContent?.focusSearchField();
   }
 }
 

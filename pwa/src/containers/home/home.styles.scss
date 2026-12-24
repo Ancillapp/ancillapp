@@ -8,7 +8,7 @@
   margin-inline: auto;
 }
 
-mdui-top-app-bar-title {
+.app-title {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -44,6 +44,7 @@ h1 {
 
 .hero-subtitle {
   margin: 0;
+  text-align: start;
   font-size: var(--mdui-typescale-body-large-size);
   color: rgb(var(--mdui-color-on-primary-container));
   opacity: 0.75;

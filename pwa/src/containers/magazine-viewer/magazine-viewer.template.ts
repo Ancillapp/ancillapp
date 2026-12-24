@@ -2,10 +2,12 @@ import { html } from 'lit';
 import { until } from 'lit/directives/until.js';
 import { MagazineViewer } from './magazine-viewer.component';
 import { load } from '../../helpers/directives';
-import { arrowBack } from '../../components/icons';
 import { MagazineType } from '../../models/magazine';
 import { t } from '@lingui/core/macro';
 
+import 'mdui/components/button-icon.js';
+import '../../components/ancillapp-icon.component.js';
+import '../../components/error-box/error-box.component';
 import '../../components/top-app-bar/top-app-bar.component';
 import '../../components/share-fab/share-fab.component';
 
@@ -15,21 +17,26 @@ export default function template(this: MagazineViewer) {
       ? 'Ancilla Domini'
       : '#sempreconnessi';
   return html`
-    <top-app-bar ?drawer-open="${this.drawerOpen}">
-      <a
+    <top-app-bar>
+      <mdui-button-icon
+        slot="icon"
         href="${this.localizeHref('magazines', this.type || '')}"
-        slot="leadingIcon"
       >
-        <mwc-icon-button label="${this.localize(t`back`)}">
-          ${arrowBack}
-        </mwc-icon-button>
-      </a>
-      <div slot="title">
+        <ancillapp-icon
+          role="img"
+          aria-label="${this.localize(t`back`)}"
+          name="arrowBack"
+        ></ancillapp-icon>
+      </mdui-button-icon>
+      <span slot="title">
         ${until(
-          this._magazinePromise.then(({ name }) => name),
+          this._magazinePromise.then(
+            ({ name }) => name,
+            () => magazineType,
+          ),
           this.localize(t`loading`),
         )}
-      </div>
+      </span>
     </top-app-bar>
 
     ${load(
@@ -43,16 +50,20 @@ export default function template(this: MagazineViewer) {
             : ''}"
           referrerpolicy="no-referrer"
           allow="fullscreen"
-          title="Ancilla Domini - ${name}"
+          title="${magazineType} - ${name}"
         ></iframe>
 
         <share-fab
-          title="Ancilla Domini - ${name}"
+          title="${magazineType} - ${name}"
           text="${this.localize(t`shareMagazineText ${magazineType}`)}"
           url="${window.location.href}"
         ></share-fab>
       `,
-      (error) => html`${error.message}`,
+      (error) => html`
+        <div class="error-container">
+          <error-box .error="${error}"></error-box>
+        </div>
+      `,
     )}
   `;
 }

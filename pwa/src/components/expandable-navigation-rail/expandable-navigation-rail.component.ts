@@ -18,7 +18,7 @@ export class ExpandableNavigationRail extends NavigationRail {
   public expanded = false;
 
   @watch('expanded', true)
-  private async onExpandedChange() {
+  protected async onExpandedChange() {
     // @ts-expect-error - Accessing private member
     this.updateItems();
 

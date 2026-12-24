@@ -1,7 +1,6 @@
 import { html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { MagazinesList } from './magazines-list.component';
-import { arrowBack } from '../../components/icons';
 import {
   MagazineFrequency,
   MagazineLanguage,
@@ -10,8 +9,12 @@ import {
 import { toLocalTimeZone } from '../../helpers/utils';
 import { t } from '@lingui/core/macro';
 
-import '@material/mwc-button';
-import '@material/mwc-snackbar';
+import 'mdui/components/button.js';
+import 'mdui/components/button-icon.js';
+import 'mdui/components/snackbar.js';
+import '../../components/ancillapp-icon.component.js';
+import '../../components/error-box/error-box.component';
+import '../../components/loading-spinner/loading-spinner.component';
 import '../../components/top-app-bar/top-app-bar.component';
 import '../../components/unobtrusive-notification/unobtrusive-notification.component';
 
@@ -62,100 +65,110 @@ export default function template(this: MagazinesList) {
       : '#sempreconnessi';
 
   return html`
-    <top-app-bar ?drawer-open="${this.drawerOpen}">
-      <a href="${this.localizeHref('magazines')}" slot="leadingIcon">
-        <mwc-icon-button label="${this.localize(t`back`)}">
-          ${arrowBack}
-        </mwc-icon-button>
-      </a>
-      <div slot="title">${magazineType}</div>
+    <top-app-bar .title="${magazineType}">
+      <mdui-button-icon slot="icon" href="${this.localizeHref('magazines')}">
+        <ancillapp-icon
+          role="img"
+          aria-label="${this.localize(t`back`)}"
+          name="arrowBack"
+        ></ancillapp-icon>
+      </mdui-button-icon>
     </top-app-bar>
 
-    <unobtrusive-notification icon="magazinesActive" color="magazines">
-      ?hidden="${!this._needUserNotificationsPermission}" >
+    <unobtrusive-notification
+      icon="magazinesActive"
+      color="magazines"
+      ?hidden="${!this._needUserNotificationsPermission}"
+    >
       ${this.localize(t`newMagazineNotification ${magazineType}`)}
-      <mwc-button
+      <mdui-button
         slot="actions"
+        variant="text"
         @click="${() => this._updateNotificationsPermission('never')}"
-        label="${this.localize(t`dontAskAnymore`)}"
-        dense
-      ></mwc-button>
-      <mwc-button
+      >
+        ${this.localize(t`dontAskAnymore`)}
+      </mdui-button>
+      <mdui-button
         slot="actions"
+        variant="text"
         @click="${() => this._updateNotificationsPermission('no')}"
-        label="${this.localize(t`noThanks`)}"
-        dense
-      ></mwc-button>
-      <mwc-button
+      >
+        ${this.localize(t`noThanks`)}
+      </mdui-button>
+      <mdui-button
         slot="actions"
+        variant="filled"
         @click="${() => this._updateNotificationsPermission('yes')}"
-        label="${this.localize(t`sure`)}"
-        primary
-        dense
-      ></mwc-button>
+      >
+        ${this.localize(t`sure`)}
+      </mdui-button>
     </unobtrusive-notification>
 
-    ${this._magazinesStatus.loading || !this._magazinesStatus.data
+    ${this._magazinesStatus.error && !this._magazinesStatus.data?.length
       ? html`
-          <div class="loading-container">
-            <loading-spinner></loading-spinner>
+          <div class="error-container">
+            <error-box .error="${this._magazinesStatus.error}"></error-box>
           </div>
         `
-      : html`
-          <div class="magazines-container">
-            ${this._magazinesStatus.data.length < 1
-              ? html`<p>${this.localize(t`noResults`)}</p>`
-              : html`${nothing}`}
-            ${repeat(
-              this._displayedMagazines,
-              ({ code }) => `${this.type}/${code}`,
-              ({
-                type,
-                language,
-                code,
-                name,
-                frequency,
-                date,
-                thumbnail,
-              }) => html`
-                <a
-                  href="${this.localizeHref('magazines', type, code)}"
-                  title="${magazineType} - ${name}"
-                  class="magazine"
-                >
-                  <figure>
-                    <img
-                      src="${thumbnail}"
-                      alt="${magazineType} - ${name}"
-                      width="340"
-                      height="480"
-                      loading="lazy"
-                    />
-                    <figcaption>
-                      <div class="title">
-                        ${language === this.locale
-                          ? ''
-                          : `${magazineLanguageToFlag[language]} `}${name}
-                      </div>
-                      <div class="subtitle">
-                        ${getMagazineDateDescription(
-                          frequency,
-                          date,
-                          this.locale,
-                        )}
-                      </div>
-                    </figcaption>
-                  </figure>
-                </a>
-              `,
-            )}
-          </div>
-        `}
+      : this._magazinesStatus.loading || !this._magazinesStatus.data
+        ? html`
+            <div class="loading-container">
+              <loading-spinner></loading-spinner>
+            </div>
+          `
+        : html`
+            <div class="magazines-container">
+              ${this._magazinesStatus.data.length < 1
+                ? html`<p>${this.localize(t`noResults`)}</p>`
+                : html`${nothing}`}
+              ${repeat(
+                this._displayedMagazines,
+                ({ code }) => `${this.type}/${code}`,
+                ({
+                  type,
+                  language,
+                  code,
+                  name,
+                  frequency,
+                  date,
+                  thumbnail,
+                }) => html`
+                  <a
+                    href="${this.localizeHref('magazines', type, code)}"
+                    title="${magazineType} - ${name}"
+                    class="magazine"
+                  >
+                    <figure>
+                      <img
+                        src="${thumbnail}"
+                        alt="${magazineType} - ${name}"
+                        width="340"
+                        height="480"
+                        loading="lazy"
+                      />
+                      <figcaption>
+                        <div class="title">
+                          ${language === this.locale
+                            ? ''
+                            : `${magazineLanguageToFlag[language]} `}${name}
+                        </div>
+                        <div class="subtitle">
+                          ${getMagazineDateDescription(
+                            frequency,
+                            date,
+                            this.locale,
+                          )}
+                        </div>
+                      </figcaption>
+                    </figure>
+                  </a>
+                `,
+              )}
+            </div>
+          `}
 
-    <mwc-snackbar
-      leading
-      ?open="${this._magazinesStatus.refreshing}"
-      labelText="${this.localize(t`syncInProgress`)}"
-    ></mwc-snackbar>
+    <mdui-snackbar ?open="${this._magazinesStatus.refreshing}"
+      >${this.localize(t`syncInProgress`)}</mdui-snackbar
+    >
   `;
 }

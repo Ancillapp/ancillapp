@@ -2,11 +2,13 @@
   flex-direction: column;
 }
 
-.loading-container {
+.loading-container,
+.error-container {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 1rem;
 }
 
 iframe {

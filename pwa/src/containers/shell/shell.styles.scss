@@ -6,12 +6,24 @@
 }
 
 #app-content {
+  display: flex;
+  min-height: 100%;
+  // Space for the top app bars. MDUI also sets this padding, but the bars of all the pages
+  // share this container and the hidden ones have no height, so they would overwrite each other
+  padding-top: 4rem !important;
+  overflow-y: auto;
+  background: rgb(var(--mdui-color-background));
   margin-left: var(--ancillapp-rail-width, 0rem);
   width: calc(100% - var(--ancillapp-rail-width, 0rem));
   transition:
     margin-left var(--mdui-motion-duration-short4)
       var(--mdui-motion-easing-standard),
     width var(--mdui-motion-duration-short4) var(--mdui-motion-easing-standard);
+}
+
+// The songs list scrolls on its own, under its top app bar
+songs-list {
+  margin-top: -4rem;
 }
 
 .search-dialog {
@@ -79,114 +91,4 @@
   & > mdui-list:first-child {
     flex: 1;
   }
-}
-
-:host([drawer-shrinked]) {
-  @media (min-width: 600px) {
-    mwc-drawer {
-      --mdc-drawer-width: var(--ancillapp-mini-drawer-width);
-
-      mwc-list-item {
-        margin: 0 7px;
-        padding-left: 12.5px;
-        border-radius: 25px;
-        width: 50px;
-      }
-    }
-  }
-}
-
-mwc-drawer {
-  --mdc-theme-surface: var(--ancillapp-drawer-color);
-  --mdc-drawer-width: var(--ancillapp-drawer-width);
-
-  .menu {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-
-    > .top-nav {
-      overflow-y: auto;
-      flex: 1 1 100%;
-    }
-
-    > .bottom-nav {
-      flex: 0 0 auto;
-    }
-  }
-
-  [slot='title'] {
-    font-size: 20.8px;
-    color: rgb(var(--mdui-color-on-surface));
-    display: inline-flex;
-    align-items: center;
-    width: 100%;
-    height: var(--ancillapp-top-bar-height);
-    padding-left: 26px;
-    margin-left: -16px;
-
-    @media (min-width: 600px) {
-      // TODO: discover why this line is needed
-      transform: translateY(-4px);
-      padding-left: 7.5px;
-    }
-
-    > mwc-icon-button {
-      margin-right: 16px;
-    }
-
-    > svg {
-      height: 30px;
-      padding-bottom: 6px;
-      fill: currentColor;
-      margin-right: 16px;
-    }
-
-    span {
-      padding-top: 6px;
-    }
-  }
-
-  [slot='appContent'] {
-    height: 100%;
-    --mdc-theme-surface: rgb(var(--mdui-color-surface-container));
-  }
-}
-
-.nav-link {
-  &,
-  &:hover,
-  &:active {
-    text-decoration: none;
-  }
-}
-
-mwc-list-item {
-  height: 50px;
-  margin-right: 10px;
-  border-radius: 0 25px 25px 0;
-  padding-left: 19.5px;
-  color: rgb(var(--mdui-color-on-surface));
-  font-size: 14px;
-
-  svg {
-    fill: rgb(var(--mdui-color-outline));
-  }
-
-  &[activated] {
-    color: var(--ancillapp-activated-list-color);
-    font-weight: bold;
-
-    svg {
-      fill: var(--ancillapp-activated-list-color);
-    }
-  }
-}
-
-main {
-  width: 100%;
-  min-height: 100%;
-  overflow-y: auto;
-  background: rgb(var(--mdui-color-background));
-  display: flex;
 }

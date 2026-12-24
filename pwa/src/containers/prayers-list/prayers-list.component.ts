@@ -60,12 +60,11 @@ export class PrayersList extends localize(withTopAppBar(PageViewElement)) {
   protected _searching = false;
 
   @state()
-  protected _displayedPrayers: ExtendedPrayer[] = [];
+  protected _displayedPrayers?: ExtendedPrayer[];
 
-  @state()
-  protected _userLanguagesPriorityArray = getUserLanguagesPriorityArray(
-    this.locale as PrayerLanguage,
-  );
+  protected get _userLanguagesPriorityArray() {
+    return getUserLanguagesPriorityArray(this.locale as PrayerLanguage);
+  }
 
   @query('#search-input')
   private _searchInput?: HTMLInputElement;
@@ -142,6 +141,9 @@ export class PrayersList extends localize(withTopAppBar(PageViewElement)) {
     }
 
     if (changedProperties.has('active') && this.active) {
+      // The titles and their order depend on the app language, which may have changed
+      this._refreshPrayers();
+
       const pageTitle = `Ancillapp - ${this.localize(t`prayers`)}`;
 
       updateMetadata({
@@ -162,10 +164,8 @@ export class PrayersList extends localize(withTopAppBar(PageViewElement)) {
       event.preventDefault();
 
       if (event.code === 'Escape') {
-        (event.target as HTMLInputElement).value = '';
-        this._searchTerm = '';
-        this._stopSearching();
-        await this._refreshPrayers();
+        await this._stopSearching();
+        await this.updateComplete;
       }
 
       const firstPrayer =
@@ -185,7 +185,7 @@ export class PrayersList extends localize(withTopAppBar(PageViewElement)) {
       {},
       '',
       `${window.location.pathname}?search${
-        this._searchTerm ? `=${this._searchTerm}` : ''
+        this._searchTerm ? `=${encodeURIComponent(this._searchTerm)}` : ''
       }`,
     );
 
@@ -224,7 +224,7 @@ export class PrayersList extends localize(withTopAppBar(PageViewElement)) {
     this._downloadingPrayers = false;
   }
 
-  protected async _handlePrayerClick({
+  protected _handlePrayerClick({
     altKey,
     ctrlKey,
     metaKey,
@@ -234,12 +234,7 @@ export class PrayersList extends localize(withTopAppBar(PageViewElement)) {
       return;
     }
 
-    if (this._searchInput) {
-      this._searchInput.value = '';
-    }
-    this._searchTerm = '';
     this._stopSearching();
-    await this._refreshPrayers();
   }
 
   protected _startSearching() {
@@ -247,9 +242,11 @@ export class PrayersList extends localize(withTopAppBar(PageViewElement)) {
     history.replaceState({}, '', `${window.location.pathname}?search`);
   }
 
-  protected _stopSearching() {
+  protected async _stopSearching() {
     this._searching = false;
+    this._searchTerm = '';
     history.replaceState({}, '', window.location.pathname);
+    await this._refreshPrayers();
   }
 }
 

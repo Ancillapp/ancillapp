@@ -9,7 +9,8 @@ unobtrusive-notification {
   margin-bottom: 1rem;
 }
 
-.loading-container {
+.loading-container,
+.error-container {
   flex: 1;
   display: flex;
   align-items: center;

@@ -32,12 +32,11 @@ export class MagazineViewer extends localize(withTopAppBar(PageViewElement)) {
   @property({ type: Object })
   protected _magazinePromise: Promise<Magazine> = new Promise(() => undefined);
 
-  protected async updated(changedProperties: PropertyValues) {
+  protected updated(changedProperties: PropertyValues) {
     super.updated(changedProperties);
 
     if (
       (changedProperties.has('type') || changedProperties.has('code')) &&
-      this.active &&
       this.type &&
       this.code
     ) {
@@ -52,47 +51,62 @@ export class MagazineViewer extends localize(withTopAppBar(PageViewElement)) {
       if (!_magazinesPromisesCache.has(magazineId)) {
         _magazinesPromisesCache.set(
           magazineId,
-          fetch(`${config.apiUrl}/magazines/${magazineId}`).then((res) =>
-            res.json(),
-          ),
+          fetch(`${config.apiUrl}/magazines/${magazineId}`).then((res) => {
+            if (!res.ok) {
+              throw new Error(`Request failed with status ${res.status}`);
+            }
+            return res.json();
+          }),
         );
       }
 
       this._magazinePromise = _magazinesPromisesCache.get(magazineId)!;
+      this._magazinePromise.then(
+        (magazine) => this._updatePageMetadata(magazine, magazineCode),
+        // The error is shown by the template
+        () => undefined,
+      );
+    }
+  }
 
-      if (changedProperties.has('active')) {
-        const { code, name } = await this._magazinePromise;
+  private _updatePageMetadata({ type, code, name }: Magazine, urlCode: string) {
+    // The user may have left the page or opened another magazine in the meantime
+    if (
+      !this.active ||
+      type !== this.type ||
+      (urlCode !== 'latest' && urlCode !== this.code)
+    ) {
+      return;
+    }
 
-        const magazineType =
-          this.type === MagazineType.ANCILLA_DOMINI
-            ? 'Ancilla Domini'
-            : '#sempreconnessi';
+    const magazineType =
+      type === MagazineType.ANCILLA_DOMINI
+        ? 'Ancilla Domini'
+        : '#sempreconnessi';
 
-        const pageTitle = `Ancillapp - ${this.localize(
-          t`magazines`,
-        )} - ${magazineType} - ${name}`;
+    const pageTitle = `Ancillapp - ${this.localize(
+      t`magazines`,
+    )} - ${magazineType} - ${name}`;
 
-        updateMetadata({
-          title: pageTitle,
-          description: this.localize(
-            t`magazineDescription ${name} ${magazineType}`,
-          ),
-        });
+    updateMetadata({
+      title: pageTitle,
+      description: this.localize(
+        t`magazineDescription ${name} ${magazineType}`,
+      ),
+    });
 
-        logEvent('page_view', {
-          page_title: pageTitle,
-          page_location: window.location.href,
-          page_path: window.location.pathname,
-        });
+    logEvent('page_view', {
+      page_title: pageTitle,
+      page_location: window.location.href,
+      page_path: window.location.pathname,
+    });
 
-        if (magazineCode !== code) {
-          window.history.replaceState(
-            {},
-            '',
-            this.localizeHref('magazines', this.type, code),
-          );
-        }
-      }
+    if (urlCode !== code) {
+      window.history.replaceState(
+        {},
+        '',
+        this.localizeHref('magazines', type, code),
+      );
     }
   }
 }

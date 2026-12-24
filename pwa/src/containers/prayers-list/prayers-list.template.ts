@@ -6,32 +6,31 @@ import { PrayersList } from './prayers-list.component';
 import { t } from '@lingui/core/macro';
 import { getPrayerDisplayedTitle } from '../../helpers/prayers';
 
-import '@material/mwc-snackbar';
-import 'mdui/components/top-app-bar/top-app-bar.js';
-import 'mdui/components/top-app-bar/top-app-bar-title.js';
 import 'mdui/components/button-icon.js';
 import 'mdui/components/button.js';
 import 'mdui/components/card.js';
+import 'mdui/components/snackbar.js';
 import '../../components/ancillapp-icon.component.js';
+import '../../components/top-app-bar/top-app-bar.component';
 import '../../components/unobtrusive-notification/unobtrusive-notification.component.js';
 import '../../components/error-box/error-box.component.js';
+import '../../components/loading-spinner/loading-spinner.component';
 
 export default function template(this: PrayersList) {
   return html`
-    <mdui-top-app-bar
-      scroll-behavior="hide"
-      .scrollTarget="${this.scrollTarget}"
-    >
+    <top-app-bar>
       <mdui-button-icon
+        slot="icon"
         ?hidden="${!this._searching && !this.showMenuButton}"
         @click="${this._searching
           ? this._stopSearching
           : () => this.dispatchEvent(new CustomEvent('menutoggle'))}"
-        aria-label="${this._searching
-          ? this.localize(t`back`)
-          : this.localize(t`menu`)}"
       >
         <ancillapp-icon
+          role="img"
+          aria-label="${this._searching
+            ? this.localize(t`back`)
+            : this.localize(t`menu`)}"
           name="${this._searching ? 'arrowBack' : 'menu'}"
         ></ancillapp-icon>
       </mdui-button-icon>
@@ -40,6 +39,7 @@ export default function template(this: PrayersList) {
         () => html`
           <input
             id="search-input"
+            slot="title"
             type="search"
             placeholder="${this.localize(t`search`)}"
             .value="${this._searchTerm}"
@@ -50,18 +50,17 @@ export default function template(this: PrayersList) {
           />
         `,
         () => html`
-          <mdui-top-app-bar-title>
-            ${this.localize(t`prayers`)}
-          </mdui-top-app-bar-title>
-          <mdui-button-icon
-            @click="${this._startSearching}"
-            aria-label="${this.localize(t`search`)}"
-          >
-            <ancillapp-icon name="search"></ancillapp-icon>
+          <span slot="title">${this.localize(t`prayers`)}</span>
+          <mdui-button-icon @click="${this._startSearching}">
+            <ancillapp-icon
+              role="img"
+              aria-label="${this.localize(t`search`)}"
+              name="search"
+            ></ancillapp-icon>
           </mdui-button-icon>
         `,
       )}
-    </mdui-top-app-bar>
+    </top-app-bar>
 
     ${when(
       this._needPrayersDownloadPermission && this._prayersStatus.data?.length,
@@ -112,15 +111,15 @@ export default function template(this: PrayersList) {
       `,
     )}
     ${when(
-      !this._prayersStatus.loading && !this._prayersStatus.error,
+      !this._prayersStatus.loading && this._prayersStatus.data,
       () => html`
         <div class="prayers-container">
           ${when(
-            this._displayedPrayers.length < 1,
+            this._displayedPrayers?.length === 0,
             () => html`<p>${this.localize(t`noResults`)}</p>`,
           )}
           ${repeat(
-            this._displayedPrayers,
+            this._displayedPrayers ?? [],
             ({ slug }) => slug,
             (prayer) => html`
               <mdui-card
@@ -143,10 +142,8 @@ export default function template(this: PrayersList) {
       `,
     )}
 
-    <mwc-snackbar
-      leading
-      ?open="${this._prayersStatus.refreshing}"
-      labelText="${this.localize(t`syncInProgress`)}"
-    ></mwc-snackbar>
+    <mdui-snackbar ?open="${this._prayersStatus.refreshing}"
+      >${this.localize(t`syncInProgress`)}</mdui-snackbar
+    >
   `;
 }

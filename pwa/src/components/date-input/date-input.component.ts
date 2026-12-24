@@ -2,6 +2,7 @@ import { LitElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { dateConverter } from '../../helpers/converters';
 import { toLocalTimeZone } from '../../helpers/utils';
+import type { TextField } from 'mdui';
 
 import sharedStyles from '../../shared.styles.scss';
 import styles from './date-input.styles.scss';
@@ -25,11 +26,12 @@ export class DateInput extends LitElement {
   @property({ type: String, reflect: true })
   public max = '2100-12-31';
 
-  protected _handleDateChange({ detail }: CustomEvent<string>) {
-    if (!detail) {
+  protected _handleDateChange({ target }: InputEvent) {
+    const { value } = target as TextField;
+    if (!value) {
       return;
     }
-    const detailAsDate = toLocalTimeZone(new Date(detail));
+    const detailAsDate = toLocalTimeZone(new Date(value));
     if (!isFinite(detailAsDate.getTime())) {
       return;
     }

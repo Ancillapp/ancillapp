@@ -1,5 +1,5 @@
 import { PropertyValues } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement } from 'lit/decorators.js';
 import { updateMetadata } from 'pwa-helpers';
 import { localize } from '../../helpers/localize';
 import { withTopAppBar } from '../../helpers/with-top-app-bar';
@@ -19,9 +19,6 @@ export class BreviaryPlaceholder extends localize(
   public static styles = [sharedStyles, styles];
 
   protected render = template;
-
-  @property({ type: String })
-  protected _date = new Date().toISOString().slice(0, 10);
 
   protected updated(changedProperties: PropertyValues) {
     super.updated(changedProperties);

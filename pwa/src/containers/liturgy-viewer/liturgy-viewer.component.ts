@@ -18,7 +18,7 @@ import config from '../../config/default.json';
 import { logEvent } from '../../helpers/firebase';
 import { GetLiturgyResult, LiturgyColor } from '../../models/holy-mass';
 import { requiredDateConverter } from '../../helpers/converters';
-import { debounce, toLocalTimeZone } from '../../helpers/utils';
+import { debounce, formatDateToISODay } from '../../helpers/utils';
 import { navigateTo } from '../../helpers/router';
 
 const _liturgyCache = new Map<string, Promise<GetLiturgyResult>>();
@@ -82,31 +82,26 @@ export class LiturgyViewer extends localize(withTopAppBar(PageViewElement)) {
       this.active &&
       this.day
     ) {
-      const stringDay = toLocalTimeZone(this.day).toISOString().slice(0, 10);
+      const stringDay = formatDateToISODay(this.day);
       const cacheId = `${stringDay}-${this.locale}`;
       if (!_liturgyCache.has(cacheId)) {
         _liturgyCache.set(
           cacheId,
           fetch(
             `${config.apiUrl}/holy-masses/liturgy?date=${stringDay}&language=${this.locale}`,
-          ).then((res) => res.json()),
+          ).then((res) => {
+            if (!res.ok) {
+              throw new Error(`Request failed with status ${res.status}`);
+            }
+            return res.json();
+          }),
         );
       }
 
       this._liturgyPromise = _liturgyCache.get(cacheId)!;
+      this._updateLiturgyColor(this._liturgyPromise);
 
-      this._liturgyPromise.then(({ color }) => {
-        if (!this.active) return;
-        this._liturgyColor = color;
-        if (color) {
-          this._transitionColorScheme(() =>
-            setColorScheme(liturgicalColorMap[color].seed),
-          );
-        } else {
-          this._transitionColorScheme(() => removeColorScheme());
-        }
-      });
-      const day = toLocalTimeZone(this.day).toLocaleDateString(this.locale, {
+      const day = this.day.toLocaleDateString(this.locale, {
         day: '2-digit',
         month: '2-digit',
         year: 'numeric',
@@ -130,6 +125,26 @@ export class LiturgyViewer extends localize(withTopAppBar(PageViewElement)) {
         page_path: window.location.pathname,
       });
     }
+  }
+
+  private async _updateLiturgyColor(promise: Promise<GetLiturgyResult>) {
+    // The error is shown by the template
+    const color = await promise.then(
+      (liturgy) => liturgy.color,
+      () => undefined,
+    );
+
+    // The user may have left the page or picked another day in the meantime
+    if (!this.active || promise !== this._liturgyPromise) {
+      return;
+    }
+
+    this._liturgyColor = color;
+    this._transitionColorScheme(() =>
+      color
+        ? setColorScheme(liturgicalColorMap[color].seed)
+        : removeColorScheme(),
+    );
   }
 
   protected _handleDayChange = debounce(({ detail }: CustomEvent<Date>) => {

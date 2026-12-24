@@ -1,40 +1,42 @@
 import { html, nothing } from 'lit';
 import { UpdateChecker } from './update-checker.component';
-import { external } from '../../components/icons';
 import { t } from '@lingui/core/macro';
 
-import '@material/mwc-drawer';
-import '@material/mwc-icon-button';
-import '@material/mwc-list/mwc-list';
-import '@material/mwc-list/mwc-list-item';
-import '@material/mwc-snackbar';
-import '../../components/top-app-bar/top-app-bar.component';
+import 'mdui/components/button.js';
+import 'mdui/components/checkbox.js';
+import 'mdui/components/dialog.js';
+import 'mdui/components/snackbar.js';
+import '../../components/ancillapp-icon.component.js';
 
 import { changelog } from '../../helpers/changelog';
 
 export default function template(this: UpdateChecker) {
   return html`
-    <snack-bar ?active="${this._updateNotificationShown}">
-      ${this._updateNotificationShown
-        ? html`
-            ${this.localize(t`updateAvailable`)}
-            <mwc-button
-              slot="actions"
-              @click="${this._cancelUpdate}"
-              label="${this.localize(t`ignore`)}"
-            ></mwc-button>
-            <loading-button
-              slot="actions"
-              @click="${this._updateApp}"
-              ?loading="${this._updatingApp}"
-              label="${this.localize(t`updateNow`)}"
-            ></loading-button>
-          `
-        : html`${nothing}`}
-    </snack-bar>
+    <mdui-snackbar
+      auto-close-delay="0"
+      ?open="${this._updateNotificationShown}"
+    >
+      ${this.localize(t`updateAvailable`)}
+      <mdui-button
+        slot="action"
+        variant="text"
+        @click="${this._cancelUpdate}"
+        ?disabled="${this._updatingApp}"
+      >
+        ${this.localize(t`ignore`)}
+      </mdui-button>
+      <mdui-button
+        slot="action"
+        variant="text"
+        @click="${this._updateApp}"
+        ?loading="${this._updatingApp}"
+      >
+        ${this.localize(t`updateNow`)}
+      </mdui-button>
+    </mdui-snackbar>
 
-    <mwc-dialog
-      heading="v${changelog[this.locale].version} — ${Intl.DateTimeFormat(
+    <mdui-dialog
+      headline="v${changelog[this.locale].version} — ${Intl.DateTimeFormat(
         this.locale,
         {
           day: '2-digit',
@@ -42,8 +44,10 @@ export default function template(this: UpdateChecker) {
           year: 'numeric',
         },
       ).format(new Date(changelog.en.date))}"
-      hideActions
+      close-on-esc
+      close-on-overlay-click
       ?open="${this._changelogAvailable}"
+      @close="${() => (this._changelogAvailable = false)}"
     >
       ${this._changelogAvailable
         ? html`
@@ -61,22 +65,25 @@ export default function template(this: UpdateChecker) {
               rel="external nofollow"
               target="ancillapp-changelog"
             >
-              ${this.localize(t`viewFullChangelog`)} ${external}
+              ${this.localize(t`viewFullChangelog`)}
+              <ancillapp-icon name="external"></ancillapp-icon>
             </a>
-            <footer class="changelog-footer">
-              <mwc-formfield label="${this.localize(t`dontShowAnymore`)}">
-                <mwc-checkbox
-                  ?checked="${this._dontShowChangelog}"
-                  @change="${this._handledontShowChangelogChange}"
-                ></mwc-checkbox>
-              </mwc-formfield>
-              <mwc-button
-                dialogAction="close"
-                label="${this.localize(t`close`)}"
-              ></mwc-button>
-            </footer>
           `
-        : html`${nothing}`}
-    </mwc-dialog>
+        : nothing}
+      <mdui-checkbox
+        slot="action"
+        ?checked="${this._dontShowChangelog}"
+        @change="${this._handledontShowChangelogChange}"
+      >
+        ${this.localize(t`dontShowAnymore`)}
+      </mdui-checkbox>
+      <mdui-button
+        slot="action"
+        variant="text"
+        @click="${() => (this._changelogAvailable = false)}"
+      >
+        ${this.localize(t`close`)}
+      </mdui-button>
+    </mdui-dialog>
   `;
 }

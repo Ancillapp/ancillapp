@@ -4,17 +4,18 @@ import { updateMetadata } from 'pwa-helpers';
 import { localize } from '../../helpers/localize';
 import { withTopAppBar } from '../../helpers/with-top-app-bar';
 import { PageViewElement } from '../page-view-element';
-import { refresh } from '../../components/icons';
 import { t } from '@lingui/core/macro';
 
 import sharedStyles from '../../shared.styles.scss';
 import styles from './breviary-viewer.styles.scss';
 import template from './breviary-viewer.template';
-import '@material/mwc-icon-button';
+import 'mdui/components/button-icon.js';
+import '../../components/ancillapp-icon.component';
 
 import config from '../../config/default.json';
 import { logEvent } from '../../helpers/firebase';
 import { localizedPages } from '../../helpers/localization';
+import { formatDateToISODay, toLocalTimeZone } from '../../helpers/utils';
 
 import { prayersTranslations } from '../breviary-index/breviary-index.template';
 
@@ -92,9 +93,12 @@ export class BreviaryViewer extends localize(withTopAppBar(PageViewElement)) {
         header.className = 'header';
         header.appendChild(heading);
 
-        const button = document.createElement('mwc-icon-button');
-        button.innerHTML = `${refresh}`;
-        button.ariaLabel = this.localize(t`switchAlternative`);
+        const button = document.createElement('mdui-button-icon');
+        const icon = document.createElement('ancillapp-icon');
+        icon.name = 'refresh';
+        icon.role = 'img';
+        icon.ariaLabel = this.localize(t`switchAlternative`);
+        button.appendChild(icon);
         button.addEventListener('click', () => this._handleAlternativeChange());
         header.appendChild(button);
 
@@ -111,7 +115,7 @@ export class BreviaryViewer extends localize(withTopAppBar(PageViewElement)) {
 
     if (changedProperties.has('query') && this.query) {
       if (!_prayersPromisesCache.has(this.query)) {
-        const [prayer, date = new Date().toISOString().slice(0, 10)] =
+        const [prayer, date = formatDateToISODay(new Date())] =
           this.query.split('/');
 
         _prayersPromisesCache.set(
@@ -126,19 +130,18 @@ export class BreviaryViewer extends localize(withTopAppBar(PageViewElement)) {
     }
 
     if (changedProperties.has('active') && this.active && this.query) {
-      const [rawPrayer, rawDate = new Date().toISOString().slice(0, 10)] =
+      const [rawPrayer, rawDate = formatDateToISODay(new Date())] =
         this.query.split('/');
 
       const prayer = localizedPrayerToKeyMap[rawPrayer];
-      const date = Intl.DateTimeFormat(this.locale, {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-      }).format(new Date(rawDate));
+      const date = toLocalTimeZone(new Date(rawDate)).toLocaleDateString(
+        this.locale,
+        { day: '2-digit', month: '2-digit', year: 'numeric' },
+      );
 
-      const pageTitle = `Ancillapp - ${this.localize(t`breviary`)} - ${
-        prayersTranslations[prayer as keyof typeof prayersTranslations]
-      } - ${date}`;
+      const pageTitle = `Ancillapp - ${this.localize(t`breviary`)} - ${this.localize(
+        prayersTranslations[prayer as keyof typeof prayersTranslations],
+      )} - ${date}`;
 
       updateMetadata({
         title: pageTitle,

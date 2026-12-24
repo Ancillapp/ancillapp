@@ -1,79 +1,30 @@
+// The bar is fixed, so the host must not take any space (e.g. a flex gap) in the page
 :host {
-  display: block;
-  box-sizing: border-box;
+  display: contents;
+  // Don't inherit the alignment of the page (e.g. the breviary placeholder is centered)
+  text-align: start;
 }
 
-header {
-  position: fixed;
-  top: 0;
+// MDUI only adds this space when the bar also has trailing buttons
+::slotted([slot='icon']) {
+  margin-right: 0.5rem;
+}
+
+mdui-top-app-bar {
+  left: var(--ancillapp-rail-width, 0rem);
   right: 0;
-  width: calc(100% - var(--ancillapp-rail-width, 0rem));
-  background: var(--ancillapp-top-app-bar-background);
-  color: var(--ancillapp-top-app-bar-color);
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  will-change: transform, box-shadow, background-color;
-  transition:
-    width var(--mdui-motion-duration-short4) var(--mdui-motion-easing-standard),
-    box-shadow 0.2s linear,
-    background-color 0.2s linear;
-  box-shadow: none;
-
-  &.scrolled {
-    box-shadow:
-      0 2px 4px -1px rgba(0, 0, 0, 0.2),
-      0 4px 5px 0 rgba(0, 0, 0, 0.14),
-      0 1px 10px 0 rgba(0, 0, 0, 0.12);
-  }
-}
-
-.row {
-  display: flex;
-  position: relative;
   box-sizing: border-box;
-  width: 100%;
-  height: var(--ancillapp-top-bar-height);
-  padding: 8px 12px;
-
-  section {
-    display: inline-flex;
-    align-items: center;
-
-    &.start {
-      justify-content: flex-start;
-      flex: 1;
-    }
-
-    &.end {
-      justify-content: flex-end;
-      flex: 0;
-    }
-  }
 }
 
-.title,
-::slotted(input) {
-  -webkit-font-smoothing: antialiased;
-  color: var(--ancillapp-top-app-bar-color);
-  font-size: 1.25rem;
-  line-height: 2rem;
-  font-weight: 500;
-  width: 100%;
-  text-align: left;
+// By default, MDUI's hidden top bar is translated by -4.625rem (I guess for extra safety)
+// We override it here so that the trailing content (e.g. the prayer language tabs) is still visible when the top bar is hidden
+mdui-top-app-bar[hide]:not([hide='false' i]) {
+  top: -4rem;
 }
 
-.title {
-  padding-left: 12px;
-  padding-right: 0px;
-  font-family: var(--ancillapp-text-font);
-}
-
-::slotted(input) {
-  appearance: none;
-  background: none;
-  outline: none;
-  border: none;
-  font-family: var(--ancillapp-text-font);
-  font-style: normal;
+.trailing-content {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  right: 0;
 }

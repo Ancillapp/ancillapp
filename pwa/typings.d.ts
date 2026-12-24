@@ -18,7 +18,8 @@ declare module 'hyperlist' {
     height?: string | number;
     scrollerTagName?: keyof HTMLElementTagNameMap;
     rowClassName?: string;
-    overrideScrollPosition?: boolean;
+    scrollContainer?: HTMLElement;
+    overrideScrollPosition?(): number;
     applyPatch?(node: Node, fragment: DocumentFragment): void;
     afterRender?(): void;
     scroller?: Node;
@@ -29,6 +30,7 @@ declare module 'hyperlist' {
     constructor(node: Node, config: HyperListConfig);
     static create(node: Node, config: HyperListConfig): HyperList;
     refresh(node: Node, config: HyperListConfig): void;
+    destroy(): void;
   }
 }
 

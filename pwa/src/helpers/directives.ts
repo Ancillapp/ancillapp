@@ -55,7 +55,6 @@ interface SongRawSection {
 
 type SongSection = SongUltimateGuitarSection | SongABCSection | SongRawSection;
 
-const songsParser = new UltimateGuitarParser();
 const songsFormatter = new HtmlDivFormatter();
 const songsTemplate = document.createElement('template');
 
@@ -85,7 +84,8 @@ const parseSections = (rawString: string): SongSection[] => {
       };
     }
     try {
-      const parsedSong = songsParser.parse(section);
+      // The parser keeps the parsed song in its state, so it can't be shared
+      const parsedSong = new UltimateGuitarParser().parse(section);
       return {
         type: 'ug',
         content: parsedSong,

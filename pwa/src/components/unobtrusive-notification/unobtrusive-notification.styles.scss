@@ -49,5 +49,10 @@ mdui-card {
         --mdui-color-on-#{$color}-container
       );
     }
+
+    // Text buttons have no background, so they must be readable on the container
+    > div ::slotted(mdui-button[variant='text']) {
+      --mdui-color-primary: var(--mdui-color-on-#{$color}-container);
+    }
   }
 }

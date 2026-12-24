@@ -143,6 +143,8 @@ export default defineConfig(({ mode }) => ({
         type: 'module',
       },
       injectManifest: {
+        // The default patterns don't include the fonts
+        globPatterns: ['**/*.{js,css,html,woff2}'],
         globIgnores: [
           'sitemap.xml',
           'images/icons/**',

@@ -1,13 +1,13 @@
 import { ComplexAttributeConverter } from 'lit';
-import { toLocalTimeZone } from './utils';
+import { formatDateToISODay, toLocalTimeZone } from './utils';
 
 export const dateConverter: ComplexAttributeConverter<Date | null> = {
-  fromAttribute: (value) => (value ? new Date(value) : null),
-  toAttribute: (value) =>
-    value ? toLocalTimeZone(value).toISOString().slice(0, 10) : null,
+  fromAttribute: (value) => (value ? toLocalTimeZone(new Date(value)) : null),
+  toAttribute: (value) => (value ? formatDateToISODay(value) : null),
 };
 
 export const requiredDateConverter: ComplexAttributeConverter<Date> = {
-  fromAttribute: (value) => (value ? new Date(value) : new Date()),
-  toAttribute: (value) => toLocalTimeZone(value).toISOString().slice(0, 10),
+  fromAttribute: (value) =>
+    value ? toLocalTimeZone(new Date(value)) : new Date(),
+  toAttribute: (value) => formatDateToISODay(value),
 };

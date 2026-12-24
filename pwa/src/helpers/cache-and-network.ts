@@ -23,13 +23,6 @@ const entityToIdFieldsMap: {
   magazines: ['type', 'code'],
 };
 
-const entityToDetailFieldMap: {
-  [key in Entity]?: keyof AncillappDataDBSchema[key]['value'];
-} = {
-  songs: 'content',
-  prayers: 'content',
-};
-
 const dbPromise = initDB();
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -46,6 +39,10 @@ const updateLocalDBSummaryData = async <
   const idFields = entityToIdFieldsMap[entity];
 
   const response = await fetch(request);
+
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}`);
+  }
 
   const parsedResponse: U = await response.json();
 
@@ -89,6 +86,10 @@ const updateLocalDBDetailData = async <T>(
   const db = await dbPromise;
 
   const response = await fetch(request);
+
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}`);
+  }
 
   const parsedResponse = await response.json();
 
@@ -175,13 +176,7 @@ export async function* cacheAndNetwork<T>(
       cachedData,
     );
 
-    if (
-      cachedData &&
-      (!entityToDetailFieldMap[entity] ||
-        !cachedData?.[
-          entityToDetailFieldMap[entity] as keyof typeof cachedData
-        ])
-    ) {
+    if (cachedData) {
       yield {
         loading: false,
         refreshing: true,

@@ -29,3 +29,9 @@ export class AncillappIcon extends LitElement {
     return icon ?? nothing;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'ancillapp-icon': AncillappIcon;
+  }
+}

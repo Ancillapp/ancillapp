@@ -19,7 +19,10 @@ import template from './prayer-viewer.template';
 import config from '../../config/default.json';
 import { logEvent } from '../../helpers/firebase';
 import { Prayer, PrayerLanguage } from '../../models/prayer';
-import { getUserLanguagesPriorityArray } from '../../helpers/prayers';
+import {
+  getPrayerDisplayedTitle,
+  getUserLanguagesPriorityArray,
+} from '../../helpers/prayers';
 
 const _prayersStatusesCache = new Map<string, APIResponse<Prayer>>();
 
@@ -38,79 +41,96 @@ export class PrayerViewer extends localize(withTopAppBar(PageViewElement)) {
     refreshing: false,
   };
 
+  /** Language picked by the user. If missing, the preferred one is used. */
   @state()
-  protected _selectedPrayerLanguage: PrayerLanguage = PrayerLanguage.ITALIAN;
+  protected _selectedPrayerLanguage?: PrayerLanguage;
 
-  @state()
-  protected _prayerLanguages: PrayerLanguage[] = [];
+  private get _userLanguagesPriorityArray() {
+    return getUserLanguagesPriorityArray(this.locale as PrayerLanguage);
+  }
 
-  @state()
-  protected _userLanguagesPriorityArray = getUserLanguagesPriorityArray(
-    this.locale as PrayerLanguage,
-  );
+  protected get _prayerLanguages() {
+    const { data } = this._prayerStatus;
 
-  private _previousPageTitle?: string;
+    return this._userLanguagesPriorityArray.filter(
+      (language) => data?.title[language],
+    );
+  }
 
-  protected async updated(changedProperties: PropertyValues) {
+  protected get _displayedLanguage() {
+    return (
+      this._selectedPrayerLanguage ||
+      this._prayerLanguages[0] ||
+      PrayerLanguage.ITALIAN
+    );
+  }
+
+  protected updated(changedProperties: PropertyValues) {
     super.updated(changedProperties);
 
-    if (this.active && changedProperties.has('prayer') && this.prayer) {
-      this._prayerLanguages = [];
-      if (!_prayersStatusesCache.has(this.prayer)) {
-        for await (const status of cacheAndNetwork<Prayer>(
-          `${config.apiUrl}/prayers/${this.prayer}`,
-        )) {
-          this._prayerStatus = status;
+    if (changedProperties.has('prayer') && this.prayer) {
+      this._loadPrayer(this.prayer);
+    }
 
-          if (status.data) {
-            _prayersStatusesCache.set(this.prayer, status);
+    if (changedProperties.has('_prayerStatus')) {
+      this._updatePageMetadata();
+    }
+  }
 
-            this._setupLanguageTabs();
+  private async _loadPrayer(slug: string) {
+    this._selectedPrayerLanguage = undefined;
 
-            const prayerDefaultLanguage = this._userLanguagesPriorityArray[0];
+    const cachedStatus = _prayersStatusesCache.get(slug);
 
-            const title = status.data.title[prayerDefaultLanguage];
+    if (cachedStatus) {
+      // Use a new object, so that the page metadata get updated even if the prayer is the last one shown
+      this._prayerStatus = { ...cachedStatus };
+      return;
+    }
 
-            const pageTitle = `Ancillapp - ${this.localize(
-              t`prayers`,
-            )} - ${title}`;
+    for await (const status of cacheAndNetwork<Prayer>(
+      `${config.apiUrl}/prayers/${slug}`,
+    )) {
+      if (status.data && !status.refreshing && !status.error) {
+        _prayersStatusesCache.set(slug, status);
+      }
 
-            if (pageTitle === this._previousPageTitle) {
-              return;
-            }
-
-            this._previousPageTitle = pageTitle;
-
-            updateMetadata({
-              title: pageTitle,
-              description: this.localize(`prayerDescription ${title}`),
-            });
-
-            logEvent('page_view', {
-              page_title: pageTitle,
-              page_location: window.location.href,
-              page_path: window.location.pathname,
-            });
-          }
-        }
-      } else {
-        this._prayerStatus = _prayersStatusesCache.get(this.prayer)!;
-        this._setupLanguageTabs();
+      // The user may have opened another prayer in the meantime
+      if (slug === this.prayer) {
+        this._prayerStatus = status;
       }
     }
   }
 
-  private _setupLanguageTabs() {
-    this._prayerLanguages = Object.entries(this._prayerStatus.data?.title || {})
-      .sort(
-        ([language1], [language2]) =>
-          this._userLanguagesPriorityArray.indexOf(
-            language1 as PrayerLanguage,
-          ) -
-          this._userLanguagesPriorityArray.indexOf(language2 as PrayerLanguage),
-      )
-      .map(([language]) => language) as PrayerLanguage[];
-    this._selectedPrayerLanguage = this._prayerLanguages[0];
+  private _updatePageMetadata() {
+    const { data } = this._prayerStatus;
+
+    if (!data) {
+      return;
+    }
+
+    const title = getPrayerDisplayedTitle(
+      data,
+      this._userLanguagesPriorityArray,
+    );
+
+    const pageTitle = `Ancillapp - ${this.localize(t`prayers`)} - ${title}`;
+
+    // The prayer has just been refreshed
+    if (pageTitle === document.title) {
+      return;
+    }
+
+    updateMetadata({
+      title: pageTitle,
+      description: this.localize(t`prayerDescription ${title}`),
+    });
+
+    logEvent('page_view', {
+      page_title: pageTitle,
+      page_location: window.location.href,
+      page_path: window.location.pathname,
+    });
   }
 
   protected _handlePrayerLanguageChange({ target }: Event) {

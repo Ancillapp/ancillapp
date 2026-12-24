@@ -7,7 +7,7 @@ import { PageViewElement } from '../page-view-element';
 import { get, set } from '../../helpers/keyval';
 import { init } from '../../helpers/database';
 import { t } from '@lingui/core/macro';
-import type { Switch } from 'mdui';
+import type { Select, Switch } from 'mdui';
 
 import sharedStyles from '../../shared.styles.scss';
 import styles from './settings.styles.scss';
@@ -135,9 +135,10 @@ export class SettingsPage extends localize(withTopAppBar(PageViewElement)) {
   }
 
   protected async _handleLanguageChange({ target }: Event) {
-    const newLanguage = String(
-      (target as { value?: string }).value || this.locale,
-    ) as SupportedLocale;
+    const select = target as Select;
+    // MDUI clears the select when the selected item is clicked again
+    select.value ||= this.locale;
+    const newLanguage = select.value as SupportedLocale;
 
     await this.setLocale(newLanguage);
 
@@ -224,7 +225,12 @@ export class SettingsPage extends localize(withTopAppBar(PageViewElement)) {
 
         await Promise.all(
           cacheNames
-            .filter((cacheName) => cacheName.startsWith('ancillapp'))
+            .filter(
+              (cacheName) =>
+                cacheName.startsWith('ancillapp') &&
+                // The precache contains the app itself, and it's only filled when a new service worker is installed
+                !cacheName.includes('-precache-'),
+            )
             .map((cacheName) => caches.delete(cacheName)),
         );
       }

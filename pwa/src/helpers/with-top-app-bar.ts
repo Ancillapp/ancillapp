@@ -10,9 +10,6 @@ export const withTopAppBar = <E extends Constructor<LitElement>>(
   BaseElement: E,
 ) => {
   class ElementWithTopAppBar extends BaseElement {
-    @property({ type: Boolean, attribute: 'drawer-open' })
-    public drawerOpen = false;
-
     @property({ type: Boolean, attribute: 'show-menu-button' })
     public showMenuButton = false;
 
@@ -27,6 +24,11 @@ export const withTopAppBar = <E extends Constructor<LitElement>>(
 
       if (this.scrollTarget && this._topAppBar) {
         this._topAppBar.scrollTarget = this.scrollTarget;
+      }
+
+      // The bar may have been hidden by scrolling before leaving the page
+      if (changedProperties.has('active')) {
+        this._topAppBar?.show();
       }
     }
   }

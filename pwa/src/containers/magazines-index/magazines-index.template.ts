@@ -1,26 +1,28 @@
 import { html } from 'lit';
 import { until } from 'lit/directives/until.js';
 import { MagazinesIndex } from './magazines-index.component';
-import { menu } from '../../components/icons';
 import { t } from '@lingui/core/macro';
 import { MagazineType } from '../../models/magazine';
 
+import 'mdui/components/button-icon.js';
+import '../../components/ancillapp-icon.component.js';
 import '../../components/top-app-bar/top-app-bar.component';
-import '../../components/date-input/date-input.component';
 import '../../components/loading-spinner/loading-spinner.component';
 
 export default function template(this: MagazinesIndex) {
   return html`
-    <top-app-bar ?drawer-open="${this.drawerOpen}">
-      <mwc-icon-button
-        slot="leadingIcon"
+    <top-app-bar .title="${this.localize(t`magazines`)}">
+      <mdui-button-icon
+        slot="icon"
         ?hidden="${!this.showMenuButton}"
         @click="${() => this.dispatchEvent(new CustomEvent('menutoggle'))}"
-        label="${this.localize(t`menu`)}"
       >
-        ${menu}
-      </mwc-icon-button>
-      <div slot="title">${this.localize(t`magazines`)}</div>
+        <ancillapp-icon
+          role="img"
+          aria-label="${this.localize(t`menu`)}"
+          name="menu"
+        ></ancillapp-icon>
+      </mdui-button-icon>
     </top-app-bar>
 
     <div class="magazines-container">
@@ -43,6 +45,7 @@ export default function template(this: MagazinesIndex) {
           <a
             href="${this.localizeHref('magazines', type)}"
             title="${magazineType}"
+            aria-label="${magazineType}"
             class="magazine"
           >
             <figure>

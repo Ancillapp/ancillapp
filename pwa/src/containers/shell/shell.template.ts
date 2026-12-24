@@ -16,7 +16,6 @@ import 'mdui/components/dialog.js';
 import '../../components/ancillapp-icon.component.js';
 import '../../components/expandable-navigation-rail/expandable-navigation-rail.component.js';
 import '../../components/expandable-navigation-rail/expandable-navigation-rail-item.component.js';
-import '../../components/top-app-bar/top-app-bar.component.js';
 import '../search/search-content.component.js';
 
 // Asynchronous imports
@@ -60,11 +59,12 @@ export default function template(this: Shell) {
           >
             <div class="navigation-rail-top" slot="top">
               <mdui-button-icon
-                aria-label="${this.localize(t`menu`)}"
                 @click="${() =>
                   this._updateDrawerOpenState(!this._drawerOpened)}"
               >
                 <ancillapp-icon
+                  role="img"
+                  aria-label="${this.localize(t`menu`)}"
                   name="${this._drawerOpened ? 'menuOpen' : 'menu'}"
                 ></ancillapp-icon>
               </mdui-button-icon>
@@ -117,7 +117,7 @@ export default function template(this: Shell) {
               this._searchDialogOpened = false;
               history.replaceState({}, '', window.location.pathname);
             }}"
-            @open="${() => this._onSearchDialogOpen()}"
+            @opened="${() => this._onSearchDialogOpened()}"
           >
             <search-content
               @resultclick="${() => {
@@ -142,10 +142,13 @@ export default function template(this: Shell) {
                 <span>Ancillapp</span>
               </span>
               <mdui-button-icon
-                aria-label="${this.localize(t`close`)}"
                 @click="${() => this._updateDrawerOpenState(false)}"
               >
-                <ancillapp-icon name="close"></ancillapp-icon>
+                <ancillapp-icon
+                  role="img"
+                  aria-label="${this.localize(t`close`)}"
+                  name="close"
+                ></ancillapp-icon>
               </mdui-button-icon>
             </div>
             <div class="navigation-drawer-content">
@@ -238,7 +241,6 @@ export default function template(this: Shell) {
       <home-page
         class="page padded"
         ?active="${this._page === 'home'}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
         .scrollTarget="${scrollTarget}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
@@ -246,28 +248,26 @@ export default function template(this: Shell) {
       <search-page
         class="page"
         ?active="${this._page === 'search'}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
+        .scrollTarget="${scrollTarget}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
       ></search-page>
       <breviary-placeholder
         class="page padded"
         ?active="${this._page === 'breviary' && this._subroute.length < 1}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
+        .scrollTarget="${scrollTarget}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
       ></breviary-placeholder>
       <songs-list
         class="page"
         ?active="${this._page === 'songs' && this._subroute.length < 1}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
       ></songs-list>
       <song-viewer
         class="page"
         ?active="${this._page === 'songs' && this._subroute.length === 3}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
         language="${this._subroute?.[0]}"
         category="${this._subroute?.[1]}"
@@ -277,7 +277,6 @@ export default function template(this: Shell) {
       <prayers-list
         class="page"
         ?active="${this._page === 'prayers' && this._subroute.length < 1}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
         .scrollTarget="${scrollTarget}"
@@ -285,7 +284,6 @@ export default function template(this: Shell) {
       <prayer-viewer
         class="page"
         ?active="${this._page === 'prayers' && this._subroute.length > 0}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
         .scrollTarget="${scrollTarget}"
         prayer="${this._subroute?.[0]}"
@@ -293,29 +291,28 @@ export default function template(this: Shell) {
       <magazines-index
         class="page"
         ?active="${this._page === 'magazines' && this._subroute.length < 1}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
+        .scrollTarget="${scrollTarget}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
       ></magazines-index>
       <magazines-list
         class="page"
         ?active="${this._page === 'magazines' && this._subroute.length === 1}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
+        .scrollTarget="${scrollTarget}"
         type="${this._subroute?.[0]}"
       ></magazines-list>
       <magazine-viewer
         class="page"
         ?active="${this._page === 'magazines' && this._subroute.length > 1}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
+        .scrollTarget="${scrollTarget}"
         type="${this._subroute?.[0]}"
         code="${this._subroute?.[1]}"
       ></magazine-viewer>
       <liturgy-viewer
         class="page padded"
         ?active="${this._page === 'holy-mass'}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
         .scrollTarget="${scrollTarget}"
         day="${this._subroute?.join('-')}"
@@ -324,7 +321,6 @@ export default function template(this: Shell) {
       <settings-page
         class="page"
         ?active="${this._page === 'settings'}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
         .scrollTarget="${scrollTarget}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
@@ -334,8 +330,8 @@ export default function template(this: Shell) {
       <info-page
         class="page"
         ?active="${this._page === 'info'}"
-        ?drawer-open="${this._wide}"
         ?show-menu-button="${!this._wide}"
+        .scrollTarget="${scrollTarget}"
         @menutoggle="${() => this._updateDrawerOpenState(!this._drawerOpened)}"
       ></info-page>
     </main>

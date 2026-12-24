@@ -14,6 +14,7 @@ import template from './breviary-index.template';
 import config from '../../config/default.json';
 
 import { logEvent } from '../../helpers/firebase';
+import { formatDateToISODay } from '../../helpers/utils';
 
 const _titlesPromisesCache = new Map<
   string,
@@ -27,7 +28,7 @@ export class BreviaryIndex extends localize(withTopAppBar(PageViewElement)) {
   protected render = template;
 
   @property({ type: String })
-  protected _date = new Date().toISOString().slice(0, 10);
+  protected _date = formatDateToISODay(new Date());
 
   @property({ type: Object })
   protected _titlePromise?: Promise<ReturnType<typeof unsafeHTML>>;
@@ -64,12 +65,8 @@ export class BreviaryIndex extends localize(withTopAppBar(PageViewElement)) {
     }
   }
 
-  protected _handleDateChange({ detail: newDate }: CustomEvent<string>) {
-    if (!newDate || newDate === this._date) {
-      return;
-    }
-
-    this._date = newDate;
+  protected _handleDateChange({ detail: newDate }: CustomEvent<Date>) {
+    this._date = formatDateToISODay(newDate);
   }
 }
 

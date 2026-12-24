@@ -5,34 +5,37 @@ import {
   localizedPrayerToKeyMap,
 } from './breviary-viewer.component';
 import { load } from '../../helpers/directives';
-import { arrowBack } from '../../components/icons';
+import { formatDateToISODay, toLocalTimeZone } from '../../helpers/utils';
 import { prayersTranslations } from '../breviary-index/breviary-index.template';
 import { t } from '@lingui/core/macro';
 
+import 'mdui/components/button-icon.js';
+import '../../components/ancillapp-icon.component.js';
 import '../../components/top-app-bar/top-app-bar.component';
 
 export default function template(this: BreviaryViewer) {
-  const [prayer, date = new Date().toISOString().slice(0, 10)] =
+  const [prayer, date = formatDateToISODay(new Date())] =
     this.query!.split('/');
 
   return html`
-    <top-app-bar ?drawer-open="${this.drawerOpen}">
-      <a href="${this.localizeHref('breviary')}" slot="leadingIcon">
-        <mwc-icon-button label="${this.localize(t`back`)}">
-          ${arrowBack}
-        </mwc-icon-button>
-      </a>
-      <div slot="title">
-        ${prayersTranslations[
+    <top-app-bar
+      .title="${`${this.localize(
+        prayersTranslations[
           localizedPrayerToKeyMap[prayer] as keyof typeof prayersTranslations
-        ]}
-        -
-        ${Intl.DateTimeFormat(this.locale, {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-        }).format(new Date(date))}
-      </div>
+        ],
+      )} - ${toLocalTimeZone(new Date(date)).toLocaleDateString(this.locale, {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      })}`}"
+    >
+      <mdui-button-icon slot="icon" href="${this.localizeHref('breviary')}">
+        <ancillapp-icon
+          role="img"
+          aria-label="${this.localize(t`back`)}"
+          name="arrowBack"
+        ></ancillapp-icon>
+      </mdui-button-icon>
     </top-app-bar>
 
     ${load(

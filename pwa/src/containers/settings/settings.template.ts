@@ -1,9 +1,8 @@
 import { html, nothing } from 'lit';
 import { SettingsPage } from './settings.component';
 import { t } from '@lingui/core/macro';
+import { accessibleName } from '../../helpers/accessible-name';
 
-import 'mdui/components/top-app-bar/top-app-bar.js';
-import 'mdui/components/top-app-bar/top-app-bar-title.js';
 import 'mdui/components/button-icon.js';
 import 'mdui/components/button.js';
 import 'mdui/components/card.js';
@@ -15,26 +14,25 @@ import 'mdui/components/select.js';
 import 'mdui/components/slider.js';
 import 'mdui/components/switch.js';
 import '../../components/ancillapp-icon.component.js';
+import '../../components/top-app-bar/top-app-bar.component';
 
 const SUPPORTS_WAKE_LOCK = 'wakeLock' in navigator;
 
 export default function template(this: SettingsPage) {
   return html`
-    <mdui-top-app-bar
-      scroll-behavior="hide"
-      .scrollTarget="${this.scrollTarget}"
-    >
+    <top-app-bar .title="${this.localize(t`settings`)}">
       <mdui-button-icon
+        slot="icon"
         ?hidden="${!this.showMenuButton}"
         @click="${() => this.dispatchEvent(new CustomEvent('menutoggle'))}"
-        aria-label="${this.localize(t`menu`)}"
       >
-        <ancillapp-icon name="menu"></ancillapp-icon>
+        <ancillapp-icon
+          role="img"
+          aria-label="${this.localize(t`menu`)}"
+          name="menu"
+        ></ancillapp-icon>
       </mdui-button-icon>
-      <mdui-top-app-bar-title>
-        ${this.localize(t`settings`)}
-      </mdui-top-app-bar-title>
-    </mdui-top-app-bar>
+    </top-app-bar>
 
     <section>
       <h2 class="settings-section-title">
@@ -50,6 +48,9 @@ export default function template(this: SettingsPage) {
           </div>
           <mdui-segmented-button-group
             class="settings-control theme-switch"
+            role="group"
+            aria-label="${this.localize(t`theme`)}"
+            ${accessibleName(this.localize(t`theme`))}
             selects="single"
             required
             full-width
@@ -81,6 +82,7 @@ export default function template(this: SettingsPage) {
           </div>
           <mdui-switch
             class="settings-control switch-control"
+            ${accessibleName(this.localize(t`settingsEnableHighContrast`))}
             @change="${this._handleHighContrastChange}"
             ?checked="${this._highContrastEnabled}"
           ></mdui-switch>
@@ -98,6 +100,7 @@ export default function template(this: SettingsPage) {
           <mdui-select
             class="settings-control language-select"
             variant="outlined"
+            ${accessibleName(this.localize(t`language`))}
             value="${this.locale}"
             @change="${this._handleLanguageChange}"
           >
@@ -125,6 +128,7 @@ export default function template(this: SettingsPage) {
               max="125"
               step="5"
               nolabel
+              ${accessibleName(this.localize(t`settingsTextSize`))}
               .value="${this.textSize}"
               @input="${this._handleTextSizeInput}"
               @change="${this._handleTextSizeChange}"
@@ -151,6 +155,7 @@ export default function template(this: SettingsPage) {
                 </div>
                 <mdui-switch
                   class="settings-control switch-control"
+                  ${accessibleName(this.localize(t`keepScreenActive`))}
                   @change="${this._handleKeepScreenActiveChange}"
                   ?checked="${this.keepScreenActive}"
                 ></mdui-switch>
@@ -169,6 +174,7 @@ export default function template(this: SettingsPage) {
           </div>
           <mdui-switch
             class="settings-control switch-control"
+            ${accessibleName(this.localize(t`showChangelog`))}
             @change="${this._handleShowChangelogChange}"
             ?checked="${this.showChangelog}"
           ></mdui-switch>

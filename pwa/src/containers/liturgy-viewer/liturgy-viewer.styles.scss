@@ -110,9 +110,3 @@ date-input {
 .liturgical-color-visible {
   opacity: 1;
 }
-
-// By default, MDUI's hidden top bar is translated by -4.625rem (I guess for extra safety)
-// We override it here so that the liturgical color strip is still visible when the top bar is hidden
-mdui-top-app-bar[hide]:not([hide='false' i]) {
-  top: -4rem;
-}

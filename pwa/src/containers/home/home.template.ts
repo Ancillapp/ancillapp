@@ -11,30 +11,30 @@ import { formatDateToUrl } from '../../helpers/utils';
 import { HomePage } from './home.component';
 import { t } from '@lingui/core/macro';
 
-import 'mdui/components/top-app-bar/top-app-bar.js';
-import 'mdui/components/top-app-bar/top-app-bar-title.js';
 import 'mdui/components/button-icon.js';
 import 'mdui/components/card.js';
 import '../../components/ancillapp-icon.component.js';
+import '../../components/top-app-bar/top-app-bar.component';
 
 export default function template(this: HomePage) {
   return html`
-    <mdui-top-app-bar
-      scroll-behavior="hide"
-      .scrollTarget="${this.scrollTarget}"
-    >
+    <top-app-bar>
       <mdui-button-icon
+        slot="icon"
         ?hidden="${!this.showMenuButton}"
         @click="${() => this.dispatchEvent(new CustomEvent('menutoggle'))}"
-        aria-label="${this.localize(t`menu`)}"
       >
-        <ancillapp-icon name="menu"></ancillapp-icon>
+        <ancillapp-icon
+          role="img"
+          aria-label="${this.localize(t`menu`)}"
+          name="menu"
+        ></ancillapp-icon>
       </mdui-button-icon>
-      <mdui-top-app-bar-title>
+      <div class="app-title" slot="title">
         <ancillapp-icon name="tau"></ancillapp-icon>
         <span>Ancillapp</span>
-      </mdui-top-app-bar-title>
-    </mdui-top-app-bar>
+      </div>
+    </top-app-bar>
 
     <div class="hero">
       <div class="hero-content">

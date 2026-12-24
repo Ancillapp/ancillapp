@@ -5,41 +5,41 @@ import { renderSong } from '../../helpers/directives';
 import { getFormattedSongNumber } from '../../helpers/songs';
 import { t } from '@lingui/core/macro';
 
-import '@material/mwc-snackbar';
-import 'mdui/components/top-app-bar/top-app-bar.js';
-import 'mdui/components/top-app-bar/top-app-bar-title.js';
 import 'mdui/components/button-icon.js';
 import 'mdui/components/card.js';
+import 'mdui/components/snackbar.js';
 import '../../components/ancillapp-icon.component.js';
+import '../../components/top-app-bar/top-app-bar.component';
 import '../../components/share-fab/share-fab.component';
+import '../../components/loading-spinner/loading-spinner.component';
 import('../../components/error-box/error-box.component');
 
 export default function template(this: SongViewer) {
   return html`
-    <mdui-top-app-bar
-      scroll-behavior="hide"
-      .scrollTarget="${this.scrollTarget}"
+    <top-app-bar
+      .title="${this._songStatus.data
+        ? `${getFormattedSongNumber(this._songStatus.data)}. ${
+            this._songStatus.data.title
+          }`
+        : this._songStatus.error
+          ? this.localize(t`songs`)
+          : this.localize(t`loading`)}"
     >
-      <mdui-button-icon
-        @click="${this._goToSongsPage}"
-        aria-label="${this.localize(t`back`)}"
-      >
-        <ancillapp-icon name="arrowBack"></ancillapp-icon>
+      <mdui-button-icon slot="icon" @click="${this._goToSongsPage}">
+        <ancillapp-icon
+          role="img"
+          aria-label="${this.localize(t`back`)}"
+          name="arrowBack"
+        ></ancillapp-icon>
       </mdui-button-icon>
-      <mdui-top-app-bar-title>
-        ${this._songStatus.data
-          ? `${getFormattedSongNumber(this._songStatus.data)}. ${
-              this._songStatus.data.title
-            }`
-          : this.localize(t`loading`)}
-      </mdui-top-app-bar-title>
-      <mdui-button-icon
-        @click="${this._goToSearchPage}"
-        aria-label="${this.localize(t`search`)}"
-      >
-        <ancillapp-icon name="search"></ancillapp-icon>
+      <mdui-button-icon @click="${this._goToSearchPage}">
+        <ancillapp-icon
+          role="img"
+          aria-label="${this.localize(t`search`)}"
+          name="search"
+        ></ancillapp-icon>
       </mdui-button-icon>
-    </mdui-top-app-bar>
+    </top-app-bar>
 
     ${when(
       this._songStatus.loading ||
@@ -72,10 +72,8 @@ export default function template(this: SongViewer) {
       `,
     )}
 
-    <mwc-snackbar
-      leading
-      ?open="${this._songStatus.refreshing}"
-      labelText="${this.localize(t`syncInProgress`)}"
-    ></mwc-snackbar>
+    <mdui-snackbar ?open="${this._songStatus.refreshing}"
+      >${this.localize(t`syncInProgress`)}</mdui-snackbar
+    >
   `;
 }

@@ -53,9 +53,3 @@ p {
   align-items: center;
   justify-content: center;
 }
-
-// By default, MDUI's hidden top bar is translated by -4.625rem (I guess for extra safety)
-// We override it here so that the prayer language tabs are still visible when the top bar is hidden
-mdui-top-app-bar[hide]:not([hide='false' i]) {
-  top: -4rem;
-}

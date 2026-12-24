@@ -3,6 +3,7 @@ import { repeat } from 'lit/directives/repeat.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { SearchContent } from './search-content.component';
 import { t } from '@lingui/core/macro';
+import { accessibleName } from '../../helpers/accessible-name';
 
 import 'mdui/components/text-field.js';
 import '../../components/ancillapp-icon.component.js';
@@ -10,7 +11,7 @@ import '../../components/ancillapp-icon.component.js';
 export default function template(this: SearchContent) {
   const searchResults = repeat(
     this._searchResults,
-    ({ title }) => title,
+    ({ link }) => link,
     ({ link, preview, title, description }) => html`
       <a
         href="${link}"
@@ -38,7 +39,7 @@ export default function template(this: SearchContent) {
       .value="${this._searchTerm}"
       @input="${this._handleSearch}"
       @keydown="${this._handleSearchKeyDown}"
-      aria-label="${this.localize(t`searchInAncillapp`)}"
+      ${accessibleName(this.localize(t`searchInAncillapp`))}
     >
       <ancillapp-icon name="search" slot="icon"></ancillapp-icon>
     </mdui-text-field>

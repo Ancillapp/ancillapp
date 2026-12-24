@@ -71,13 +71,11 @@ export const renderToString = ({ strings, values }: TemplateResult): string => {
   return strings.reduce((acc, s, i) => acc + s + v[i], '');
 };
 
+/** Moves a date parsed from `YYYY-MM-DD` (UTC midnight) to local midnight. */
 export const toLocalTimeZone = (date: Date) => {
-  const todayInCurrentTimeZone = new Date();
-
   const localTimeZoneDate = new Date(date);
-  localTimeZoneDate.setHours(
-    localTimeZoneDate.getHours() +
-      todayInCurrentTimeZone.getTimezoneOffset() / 60,
+  localTimeZoneDate.setMinutes(
+    localTimeZoneDate.getMinutes() + localTimeZoneDate.getTimezoneOffset(),
   );
 
   return localTimeZoneDate;
@@ -89,6 +87,10 @@ export const formatDateToUrl = (date: Date) =>
     (date.getMonth() + 1).toString().padStart(2, '0'),
     date.getDate().toString().padStart(2, '0'),
   ].join('/');
+
+/** Calendar day of a date in the local time zone, as `YYYY-MM-DD`. */
+export const formatDateToISODay = (date: Date) =>
+  formatDateToUrl(date).replaceAll('/', '-');
 
 export const toCamelCase = (str: string) =>
   str.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());

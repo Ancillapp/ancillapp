@@ -12,7 +12,7 @@ import {
   songs,
   prayers,
   magazines,
-  user,
+  search,
   settings,
   info,
   holyMass,
@@ -68,6 +68,8 @@ export class SearchContent extends localize(LitElement) {
   @state()
   private _magazines: Magazine[] = [];
 
+  private _searchLocale?: SupportedLocale;
+
   @query('.search-field')
   private _searchFieldEl?: HTMLElement;
 
@@ -80,7 +82,6 @@ export class SearchContent extends localize(LitElement) {
     this._loadSearchData('songs');
     this._loadSearchData('prayers');
     this._loadSearchData('magazines');
-    this._setupSearch();
   }
 
   override connectedCallback() {
@@ -130,7 +131,7 @@ export class SearchContent extends localize(LitElement) {
         preview: {
           type: 'html',
           content: `<div class="search-result-preview">${renderToString(
-            home,
+            search,
           )}</div>`,
         },
         description: this.localize(t`searchDescription`),
@@ -299,8 +300,10 @@ export class SearchContent extends localize(LitElement) {
     if (
       changedProperties.has('_songs') ||
       changedProperties.has('_prayers') ||
-      changedProperties.has('_magazines')
+      changedProperties.has('_magazines') ||
+      this._searchLocale !== this.locale
     ) {
+      this._searchLocale = this.locale;
       this._setupSearch().then(() => this._updateSearchResults());
     }
   }

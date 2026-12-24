@@ -8,7 +8,7 @@ import sharedStyles from '../../shared.styles.scss';
 import styles from './update-checker.styles.scss';
 import template from './update-checker.template';
 
-import type { Checkbox } from '@material/mwc-checkbox';
+import type { Checkbox } from 'mdui';
 
 import { logEvent } from '../../helpers/firebase';
 
@@ -47,13 +47,6 @@ export class UpdateChecker extends localize(LitElement) {
       this._dontShowChangelog = dontShowChangelog;
 
       if (changelogAvailable && !dontShowChangelog) {
-        await Promise.all([
-          import('@material/mwc-dialog'),
-          import('@material/mwc-formfield'),
-          import('@material/mwc-checkbox'),
-          import('@material/mwc-button'),
-        ]);
-
         this._changelogAvailable = true;
       }
 
@@ -61,7 +54,7 @@ export class UpdateChecker extends localize(LitElement) {
     });
   }
 
-  protected async _handledontShowChangelogChange({ target }: MouseEvent) {
+  protected async _handledontShowChangelogChange({ target }: Event) {
     this._dontShowChangelog = (target as Checkbox).checked;
 
     await set('dontShowChangelog', this._dontShowChangelog);
@@ -81,12 +74,6 @@ export class UpdateChecker extends localize(LitElement) {
       const newAppVersion = await get('appVersion');
 
       if (newAppVersion !== currentAppVersion) {
-        await Promise.all([
-          import('@material/mwc-button'),
-          import('../../components/snackbar/snackbar.component'),
-          import('../../components/loading-button/loading-button.component'),
-        ]);
-
         this._updateNotificationShown = true;
       }
 
@@ -109,12 +96,6 @@ export class UpdateChecker extends localize(LitElement) {
         const newAppVersion = await get('appVersion');
 
         if (newAppVersion !== currentAppVersion) {
-          await Promise.all([
-            import('@material/mwc-button'),
-            import('../../components/snackbar/snackbar.component'),
-            import('../../components/loading-button/loading-button.component'),
-          ]);
-
           this._updateNotificationShown = true;
         }
       }

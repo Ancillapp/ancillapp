@@ -33,7 +33,7 @@ import {
   songMacroCategoryToCategoriesMap,
 } from '../../helpers/songs';
 
-import type { OutlinedSelect } from '../../components/outlined-select/outlined-select.component';
+import type { Select } from 'mdui';
 
 import type { SongsListWorker, ExtendedSong } from './songs-list.worker';
 
@@ -50,11 +50,8 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
 
   private _hyperlist?: HyperList;
 
-  private _displayedSongs: ExtendedSong[] = [];
-
-  private _songsPerRow = 2;
-
-  private _lastContainerWidth = 0;
+  @state()
+  protected _displayedSongs?: ExtendedSong[];
 
   @state()
   protected _songsStatus: APIResponse<SongSummary[]> = {
@@ -87,7 +84,10 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
   protected _numericOnly = false;
 
   @query('.songs-container')
-  protected _songsContainer?: HTMLDivElement;
+  private _songsContainer!: HTMLDivElement;
+
+  @query('.songs')
+  private _songsElement!: HTMLDivElement;
 
   @query('#search-input')
   private _searchInput?: HTMLInputElement;
@@ -200,16 +200,24 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
     this._displayedSongs = this._searchTerm
       ? await workerClient.search(this._searchTerm)
       : songs;
-
-    this._renderSongs();
   }
 
-  private _getHyperListConfig(
-    displayedSongs: ExtendedSong[],
-    songsPerRow: number,
-  ): HyperListConfig {
+  private _getHyperListConfig(displayedSongs: ExtendedSong[]): HyperListConfig {
+    // The root font size depends on the screen and on the text size chosen in the settings
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const songsPerRow = Math.max(
+      2,
+      Math.floor(this._songsElement.offsetWidth / (12 * rem)),
+    );
+
     return {
-      itemHeight: 272,
+      itemHeight: 17 * rem,
+      scrollContainer: this._songsContainer,
+      overrideScrollPosition: () =>
+        Math.max(
+          0,
+          this._songsContainer.scrollTop - this._songsElement.offsetTop,
+        ),
       total: Math.ceil(displayedSongs.length / songsPerRow),
       rowClassName: 'songs-batch-container',
       generate: (index) => {
@@ -220,10 +228,7 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
 
         const container = document.createElement('div');
 
-        container.style.gridTemplateColumns = Array.from(
-          { length: songsPerRow },
-          () => '1fr',
-        ).join(' ');
+        container.style.gridTemplateColumns = `repeat(${songsPerRow}, minmax(0, 1fr))`;
 
         songs.forEach(
           ({ language, category, formattedNumber, number, title }) => {
@@ -246,17 +251,12 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
           `;
             anchor.addEventListener(
               'click',
-              async ({ altKey, ctrlKey, metaKey, shiftKey }) => {
+              ({ altKey, ctrlKey, metaKey, shiftKey }) => {
                 if (altKey || ctrlKey || metaKey || shiftKey) {
                   return;
                 }
 
-                if (this._searchInput) {
-                  this._searchInput.value = '';
-                }
-                this._searchTerm = '';
                 this._stopSearching();
-                await this._refreshSongs();
               },
             );
 
@@ -270,46 +270,33 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
   }
 
   private _renderSongs() {
-    if (!this._songsStatus.loading && this._displayedSongs.length < 1) {
-      this._songsContainer!.innerHTML = `<p>${this.localize(t`noResults`)}</p>`;
+    // HyperList can't handle empty lists
+    if (!this._displayedSongs?.length) {
+      this._hyperlist?.destroy();
+      this._hyperlist = undefined;
+      this._songsElement.replaceChildren();
       return;
     }
 
-    if (!this._hyperlist) {
-      this._lastContainerWidth = this._songsContainer!.offsetWidth;
-      this._songsPerRow = Math.max(
-        2,
-        Math.floor(this._lastContainerWidth / 192),
-      );
+    const config = this._getHyperListConfig(this._displayedSongs);
 
-      this._hyperlist = new HyperList(
-        this._songsContainer!,
-        this._getHyperListConfig(this._displayedSongs, this._songsPerRow),
-      );
-
-      window.addEventListener('resize', () => {
-        // Skip resize handling while the page is hidden (offsetWidth would be 0)
-        if (!this.active) return;
-
-        const currentWidth = this._songsContainer!.offsetWidth;
-
-        if (currentWidth === this._lastContainerWidth) return;
-
-        this._lastContainerWidth = currentWidth;
-
-        const updatedSongsPerRow = Math.max(2, Math.floor(currentWidth / 192));
-
-        if (updatedSongsPerRow === this._songsPerRow) return;
-
-        this._songsPerRow = updatedSongsPerRow;
-        this._renderSongs();
-      });
+    if (this._hyperlist) {
+      this._hyperlist.refresh(this._songsElement, config);
     } else {
-      this._hyperlist.refresh(
-        this._songsContainer!,
-        this._getHyperListConfig(this._displayedSongs, this._songsPerRow),
-      );
+      this._hyperlist = new HyperList(this._songsElement, config);
     }
+  }
+
+  protected firstUpdated(changedProperties: PropertyValues) {
+    super.firstUpdated(changedProperties);
+
+    this.scrollTarget = this._songsContainer;
+
+    window.addEventListener('resize', () => {
+      if (this.active) {
+        this._renderSongs();
+      }
+    });
   }
 
   protected updated(changedProperties: PropertyValues) {
@@ -328,6 +315,7 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
       this._searchInput
     ) {
       this._searchInput.focus();
+      this._searchInput.setSelectionRange(-1, -1);
     }
 
     if (changedProperties.has('active') && this.active) {
@@ -344,28 +332,20 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
         page_path: window.location.pathname,
       });
 
-      if (this._songsContainer) {
-        this.dispatchEvent(
-          new CustomEvent('scrolltargetchange', {
-            detail: this._songsContainer,
-            bubbles: true,
-          }),
-        );
-      }
+      this.dispatchEvent(
+        new CustomEvent('scrolltargetchange', {
+          detail: this._songsContainer,
+          bubbles: true,
+        }),
+      );
+    }
 
-      requestAnimationFrame(() => {
-        if (!this._songsContainer || !this._hyperlist) return;
-        const containerWidth = this._songsContainer.offsetWidth;
-        const updatedSongsPerRow = Math.max(
-          2,
-          Math.floor(containerWidth / 192),
-        );
-        if (updatedSongsPerRow !== this._songsPerRow) {
-          this._lastContainerWidth = containerWidth;
-          this._songsPerRow = updatedSongsPerRow;
-          this._renderSongs();
-        }
-      });
+    // Changes made while the page was hidden (e.g. language or text size) also affect the list
+    if (
+      changedProperties.has('active') ||
+      changedProperties.has('_displayedSongs')
+    ) {
+      this._renderSongs();
     }
   }
 
@@ -374,13 +354,11 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
       event.preventDefault();
 
       if (event.code === 'Escape') {
-        (event.target as HTMLInputElement).value = '';
-        this._searchTerm = '';
-        this._stopSearching();
-        await this._refreshSongs();
+        await this._stopSearching();
+        await this.updateComplete;
       }
 
-      const firstSong = this._songsContainer!.querySelector<HTMLAnchorElement>(
+      const firstSong = this._songsContainer.querySelector<HTMLAnchorElement>(
         '.songs-batch-container > a',
       );
 
@@ -398,11 +376,11 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
       {},
       '',
       `${window.location.pathname}?search${
-        this._searchTerm ? `=${this._searchTerm}` : ''
+        this._searchTerm ? `=${encodeURIComponent(this._searchTerm)}` : ''
       }`,
     );
 
-    this._songsContainer!.scrollTo(0, 0);
+    this._songsContainer.scrollTo(0, 0);
     await this._refreshSongs();
   }
 
@@ -413,8 +391,11 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
     await set('prefersNumericSearchKeyboard', this._numericOnly);
   }
 
-  protected async _handleLanguageFilter({ target }: CustomEvent<null>) {
-    const newLanguage = (target as OutlinedSelect).value;
+  protected async _handleLanguageFilter({ target }: CustomEvent<void>) {
+    const select = target as Select;
+    // MDUI clears the select when the selected item is clicked again
+    select.value ||= this._selectedLanguage;
+    const newLanguage = select.value as string;
 
     await set('songsLanguage', newLanguage);
 
@@ -422,8 +403,11 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
     await this._refreshSongs();
   }
 
-  protected async _handleCategoryFilter({ target }: CustomEvent<null>) {
-    const newCategory = (target as OutlinedSelect).value;
+  protected async _handleCategoryFilter({ target }: CustomEvent<void>) {
+    const select = target as Select;
+    // MDUI clears the select when the selected item is clicked again
+    select.value ||= 'all';
+    const newCategory = select.value === 'all' ? '' : (select.value as string);
 
     await set('songsCategory', newCategory);
 
@@ -467,9 +451,11 @@ export class SongsList extends localize(withTopAppBar(PageViewElement)) {
     history.replaceState({}, '', `${window.location.pathname}?search`);
   }
 
-  protected _stopSearching() {
+  protected async _stopSearching() {
     this._searching = false;
+    this._searchTerm = '';
     history.replaceState({}, '', window.location.pathname);
+    await this._refreshSongs();
   }
 }
 
