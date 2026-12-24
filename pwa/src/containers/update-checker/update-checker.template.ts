@@ -16,6 +16,7 @@ export default function template(this: UpdateChecker) {
       auto-close-delay="0"
       ?open="${this._updateNotificationShown}"
     >
+      <ancillapp-icon name="refresh"></ancillapp-icon>
       ${this.localize(t`updateAvailable`)}
       <mdui-button
         slot="action"
@@ -27,7 +28,7 @@ export default function template(this: UpdateChecker) {
       </mdui-button>
       <mdui-button
         slot="action"
-        variant="text"
+        variant="filled"
         @click="${this._updateApp}"
         ?loading="${this._updatingApp}"
       >

@@ -1,3 +1,22 @@
+// Same look as the other prompts of the app (see unobtrusive-notification)
+mdui-snackbar {
+  --shape-corner: var(--mdui-shape-corner-extra-large);
+  padding: 0.75rem 0.5rem;
+  background: rgb(var(--mdui-color-primary-container));
+  color: rgb(var(--mdui-color-on-primary-container));
+
+  > ancillapp-icon {
+    display: inline-flex;
+    margin-inline-end: 0.5rem;
+    vertical-align: middle;
+    font-size: 1.5rem;
+  }
+
+  > mdui-button[variant='text'] {
+    color: rgb(var(--mdui-color-on-primary-container));
+  }
+}
+
 .changelog-news {
   padding-left: 1.25em;
   margin-top: 0.25rem;
