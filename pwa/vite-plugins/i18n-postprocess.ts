@@ -104,22 +104,8 @@ export function i18nPostprocess(): Plugin {
 
       const mappedMessages = Object.fromEntries(mappedEntries);
 
-      // Lingui v5 macros (t`...`, msg`...`) generate a compact hash ID from the
-      // message text (e.g. "home" → "Fn4bcc") via generateMessageId().  The .po
-      // catalog uses the plain text as msgid, so at runtime the hash lookup would
-      // fail and fall back to the English message text.  Fix: add a hash-keyed
-      // alias for every catalog entry so that both plain-text and hashed lookups
-      // succeed.
-      const withHashAliases: typeof mappedMessages = { ...mappedMessages };
-      for (const key of Object.keys(mappedMessages)) {
-        const hashed = generateMessageId(key);
-        if (hashed !== key) {
-          withHashAliases[hashed] = mappedMessages[key];
-        }
-      }
-
       return {
-        code: `/*eslint-disable*/export const messages=${JSON.stringify(withHashAliases)}`,
+        code: `/*eslint-disable*/export const messages=${JSON.stringify(mappedMessages)}`,
         map: null,
       };
     },

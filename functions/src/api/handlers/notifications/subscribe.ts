@@ -42,7 +42,7 @@ export const subscribeForNotifications = onRequest(
         title: {
           it: 'Fatto!',
           en: 'Done!',
-          de: 'Getan!',
+          de: 'Fertig!',
           pt: 'Feito!',
         },
         body: {

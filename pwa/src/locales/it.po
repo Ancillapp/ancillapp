@@ -109,7 +109,7 @@ msgstr "Liturgia delle Ore non disponibile"
 #. js-lingui-generated-id
 #: src/containers/info/info.template.ts:71
 msgid "brotherlyLifePillarDescription"
-msgstr "Un'attenzione particolare è riservato alla vita fraterna. La Betania evangelica era la casa di Marta, Maria e Lazzaro: due sorelle e un fratello che godevano della presenza di Gesù di Nazareth e della sua amicizia vissuta in un clima di famiglia. La nostra Betania è la casa di fratelli e sorelle che condividono la stessa vita invocando ogni giorno la presenza di Cristo. La vita fraterna è il primo ambito di accoglienza che deve realizzarsi innanzitutto verso il fratello e la sorella che il Signore ci ha messo accanto. Essa è il banco di prova per la coerenza della vita cristiana, è l'ambito certo per realizzare l'amore di Dio e uno specchio per vedere le proprie miserie ed esercitare tutte le virtù. Per cui \"fratello\" e \"sorella\" non sono semplicemente un titolo, ma ciò che siamo realmente e che siamo chiamati a realizzare tra noi, tra la gente e per la Chiesa. La testimonianza della vita fraterna diviene il nostro primo mezzo di evangelizzazione. É il Cristo stesso che ha detto: \"da questo tutti sapranno che siete miei discepoli, se avrete amore gli uni per gli altri\" (Gv 13,35)."
+msgstr "Un'attenzione particolare è riservata alla vita fraterna. La Betania evangelica era la casa di Marta, Maria e Lazzaro: due sorelle e un fratello che godevano della presenza di Gesù di Nazareth e della sua amicizia vissuta in un clima di famiglia. La nostra Betania è la casa di fratelli e sorelle che condividono la stessa vita invocando ogni giorno la presenza di Cristo. La vita fraterna è il primo ambito di accoglienza che deve realizzarsi innanzitutto verso il fratello e la sorella che il Signore ci ha messo accanto. Essa è il banco di prova per la coerenza della vita cristiana, è l'ambito certo per realizzare l'amore di Dio e uno specchio per vedere le proprie miserie ed esercitare tutte le virtù. Per cui \"fratello\" e \"sorella\" non sono semplicemente un titolo, ma ciò che siamo realmente e che siamo chiamati a realizzare tra noi, tra la gente e per la Chiesa. La testimonianza della vita fraterna diviene il nostro primo mezzo di evangelizzazione. È il Cristo stesso che ha detto: \"da questo tutti sapranno che siete miei discepoli, se avrete amore gli uni per gli altri\" (Gv 13,35)."
 
 #. js-lingui-generated-id
 #: src/containers/info/info.template.ts:70
@@ -161,10 +161,12 @@ msgstr "Prega la Compieta del giorno {date} con le memorie facoltative ricordate
 msgid "dark"
 msgstr "Scuro"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:40
 msgid "darkHighContrast"
 msgstr "Scuro (alto contrasto)"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:39
 msgid "lightHighContrast"
 msgstr "Chiaro (alto contrasto)"
@@ -202,7 +204,7 @@ msgstr "Inglese"
 msgid "ffbInfoDescription"
 msgstr ""
 "La **Fraternità Francescana di Betania** è un Istituto di Vita Consacrata di diritto diocesano composto da fratelli, sia chierici che laici, e da sorelle che si consacrano a Dio mediante i voti pubblici di castità, povertà ed obbedienza.\n"
-"Il carisma della Fraternità si esplica nella **preghiera** e nell'**accoglienza**, elementi caratteristici della Betania evangelica, vissuti in un profondo contesto di **vita fraterna**. La Beata Vergine Maria, che ha vissuto in perfetta armonia la preghiera e l'accoglienza è il modello alla quale guardiamo."
+"Il carisma della Fraternità si esplica nella **preghiera** e nell'**accoglienza**, elementi caratteristici della Betania evangelica, vissuti in un profondo contesto di **vita fraterna**. La Beata Vergine Maria, che ha vissuto in perfetta armonia la preghiera e l'accoglienza, è il modello al quale guardiamo."
 
 #. js-lingui-generated-id
 #: src/containers/info/info.template.ts:43
@@ -219,6 +221,7 @@ msgstr "Filtra"
 msgid "forgotPassword"
 msgstr "Password dimenticata?"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.template.ts
 msgid "forToday"
 msgstr "Per oggi"
@@ -229,9 +232,9 @@ msgid "foundationDescription"
 msgstr ""
 "Nell'ultimo incontro con san Pio, nel luglio del 1968, questi gli comunica il desiderio del Signore che egli intraprenda il cammino per diventare sacerdote. Così, il 18 marzo 1973 fra Pancrazio viene ordinato sacerdote a Loreto.\n"
 "\n"
-"La Fraternità Francescana di Betania viene fondata del 1982 da Padre Pancrazio. Iniziamente costituitasi come associazione \"Casa Betania\", nel 1987 viene eretta dal servo di Dio Antonio Bello, vescovo della Diocesi Molfetta - Giovinazzo - Ruvo - Terlizzi, quale associazione pubblica di fedeli. Lo stesso Mons. Bello nel 1992 consulta la Santa Sede chiedendone l'erezione in Istituto di Vita Consacrata con il nome di Fraternità Francescana di Betania.\n"
+"La Fraternità Francescana di Betania viene fondata nel 1982 da Padre Pancrazio. Inizialmente costituitasi come associazione \"Casa Betania\", nel 1987 viene eretta dal servo di Dio Antonio Bello, vescovo della Diocesi di Molfetta - Giovinazzo - Ruvo - Terlizzi, quale associazione pubblica di fedeli. Lo stesso Mons. Bello nel 1992 consulta la Santa Sede chiedendone l'erezione in Istituto di Vita Consacrata con il nome di Fraternità Francescana di Betania.\n"
 "\n"
-"Con l'autorizzazione della competente Congregazione vaticana, l'8 Dicembre 1998, solennità dell'Immacolata, il nuovo Vescovo della Diocesi, Mons Donato Negro, firma il decreto che riconosce la Fraternità come Istituto di Vita Consacrata di diritto Diocesano e ne approva le Costituzioni ad experimentum.\n"
+"Con l'autorizzazione della competente Congregazione vaticana, l'8 dicembre 1998, solennità dell'Immacolata, il nuovo Vescovo della Diocesi, Mons. Donato Negro, firma il decreto che riconosce la Fraternità come Istituto di Vita Consacrata di diritto Diocesano e ne approva le Costituzioni ad experimentum.\n"
 "\n"
 "P. Pancrazio è stato Superiore Generale per due mandati: dal 1999 al 2005, e dal 2005 al 2011. Dal 2011 in poi ha continuato a vivere nella fraternità di Terlizzi, trasmettendo a ciascun fratello e sorella lo spirito e il carisma della Betania evangelica. P. Pancrazio N. Gaudioso è morto il 3 gennaio 2016."
 
@@ -254,7 +257,7 @@ msgstr "Il nostro Fondatore e la fondazione"
 #: src/containers/info/info.template.ts:53
 msgid "founderDescription"
 msgstr ""
-"**Nicola Gaudioso**, in religione **Padre Pancrazio**, nato a Bari il 15 novembre 1926, ultimo di sei figli, entra nella famiglia dei frati minori cappuccini di Puglia all'età di tredici anni, il 10 dicembre 1939, veste l'abito religioso come fratello laico il 13 maggio 1942 e professa i voti temporanei il 19 giugno 1943 ad Alessanno (LE). Il 23 novembre 1947 emette la professione perpetua nella Santa Casa di Loreto dove è arrivato l'anno precedente a servizio del Santuario.\n"
+"**Nicola Gaudioso**, in religione **Padre Pancrazio**, nato a Bari il 15 novembre 1926, ultimo di sei figli, entra nella famiglia dei frati minori cappuccini di Puglia all'età di tredici anni, il 10 dicembre 1939, veste l'abito religioso come fratello laico il 13 maggio 1942 e professa i voti temporanei il 19 giugno 1943 ad Alessano (LE). Il 23 novembre 1947 emette la professione perpetua nella Santa Casa di Loreto dove è arrivato l'anno precedente a servizio del Santuario.\n"
 "\n"
 "Dal 1950 diviene figlio spirituale di San Pio da Pietrelcina che, a seguito di una sua precisa richiesta, nel 1959 gli scrive di suo pugno un programma di vita a tergo di un'immaginetta che illumina la sua vita spirituale e diviene profezia del carisma della futura Fraternità Francescana di Betania (FFB):"
 
@@ -322,7 +325,7 @@ msgstr "Home"
 #: src/containers/info/info.template.ts:68
 msgid "hospitalityPillarDescription"
 msgstr ""
-"Cristo è per eccellenza il testimone di un Dio accogliente, per questo l'accoglienza è un modo di essere indispensabile per il cristiano. Gesù a Betania è accolto come Signore e Maestro, come un amico e come un fratello. in quella casa Egli dona se stesso e allo stesso tempo accoglie senza riserva il dono altrui (cfr. Lc 10,38-42; Gv 11,1-44; 12,1-3). Condividendo i diversi momenti della nostra giornata, chi viene nelle nostre Case può trovare nella preghiera, nei sacramenti e nella vita fraterna, un incontro vero e vivificante con Gesù.\n"
+"Cristo è per eccellenza il testimone di un Dio accogliente, per questo l'accoglienza è un modo di essere indispensabile per il cristiano. Gesù a Betania è accolto come Signore e Maestro, come un amico e come un fratello. In quella casa Egli dona se stesso e allo stesso tempo accoglie senza riserva il dono altrui (cfr. Lc 10,38-42; Gv 11,1-44; 12,1-3). Condividendo i diversi momenti della nostra giornata, chi viene nelle nostre Case può trovare nella preghiera, nei sacramenti e nella vita fraterna, un incontro vero e vivificante con Gesù.\n"
 "\n"
 "La nostra accoglienza è rivolta:\n"
 "\n"
@@ -330,7 +333,7 @@ msgstr ""
 "- a coloro che vogliono fare un'esperienza più profonda di Dio;\n"
 "- a chi sta percorrendo un cammino di discernimento vocazionale;\n"
 "- ai **sacerdoti** ed ai **consacrati** affaticati e talvolta svuotati dagli impegni apostolici che vogliono ritrovare l'intimità con il Maestro;\n"
-"- alle **famiglie**, comunità di vita e di amore fondata sul sacramento del Matrimonio, che intendono riscoprire la bellezza e la grandezza di questa vocazione;\n"
+"- alle **famiglie**, comunità di vita e di amore fondate sul sacramento del Matrimonio, che intendono riscoprire la bellezza e la grandezza di questa vocazione;\n"
 "- ai **giovani** disorientati; a coloro che sentono la necessità di ritirarsi spiritualmente dalla frenesia della quotidianità per rimanere un po' nel silenzio, specialmente ai piedi di Gesù."
 
 #. js-lingui-generated-id
@@ -496,12 +499,12 @@ msgstr "Sfoglia le riviste della Fraternità Francescana di Betania."
 #. js-lingui-generated-id
 #: src/containers/magazines-list/magazines-list.component.ts:96
 msgid "magazinesDescription {magazineType}"
-msgstr "Sfoglia le reviste {magazineType} della Fraternità Francescana di Betania."
+msgstr "Sfoglia le riviste {magazineType} della Fraternità Francescana di Betania."
 
 #. js-lingui-generated-id
 #: src/containers/info/info.template.ts:47
 msgid "marianSpiritualityDescription"
-msgstr "**Maria**, **Ancella del Signore** è il modello sublime della vita consacrata ed è anche la porta che ci introduce al mistero di Cristo. La spiritualità della nostra Fraternità è ispirata dall'incommensurabile mistero dell'Incarnazione, attraverso il quale si realizza il progetto salvifico di Dio che è passato per il fiat di Maria. Maria di Nazareth ci insegna a conciliare il fare di Marta e il silenzio di Maria mostrandoci che non sono due uffici dislocati nel tempo o separati ma due uffici che si risolvono nell'unità di vita di una persona: accogliere Gesù come Dio nella mia vita. La Beata Vergine Maria accogliendo Dio nel suo grembo ha accolto tutti gli uomini, anzi, l'accoglienza di Dio in Gesù Cristo è stata la condizione per poter accogliere tutti gli altri. Maria di Nazareth ci insegna che Betania non è dunque un simbolo di accoglienza generica ma è il mistero dell'accoglienza della persona di Gesù Cristo e dentro l'accoglienza di Lui si giustifica, si motiva, si sorregge e si alimenta ogni altra forma di accoglienza."
+msgstr "**Maria**, **Ancella del Signore**, è il modello sublime della vita consacrata ed è anche la porta che ci introduce al mistero di Cristo. La spiritualità della nostra Fraternità è ispirata dall'incommensurabile mistero dell'Incarnazione, attraverso il quale si realizza il progetto salvifico di Dio che è passato per il fiat di Maria. Maria di Nazareth ci insegna a conciliare il fare di Marta e il silenzio di Maria mostrandoci che non sono due uffici dislocati nel tempo o separati ma due uffici che si risolvono nell'unità di vita di una persona: accogliere Gesù come Dio nella mia vita. La Beata Vergine Maria accogliendo Dio nel suo grembo ha accolto tutti gli uomini, anzi, l'accoglienza di Dio in Gesù Cristo è stata la condizione per poter accogliere tutti gli altri. Maria di Nazareth ci insegna che Betania non è dunque un simbolo di accoglienza generica ma è il mistero dell'accoglienza della persona di Gesù Cristo e dentro l'accoglienza di Lui si giustifica, si motiva, si sorregge e si alimenta ogni altra forma di accoglienza."
 
 #. js-lingui-generated-id
 #: src/containers/info/info.template.ts:46
@@ -624,12 +627,17 @@ msgid "prayLiturgy"
 msgstr "Prega la Liturgia delle Ore"
 
 #. js-lingui-generated-id
+#: src/containers/prayer-viewer/prayer-viewer.component.ts
+msgid "prayerDescription {title}"
+msgstr "Prega la preghiera \"{title}\" come viene pregata dalla Fraternità Francescana di Betania."
+
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:65
 msgid "prayerPillarDescription"
 msgstr ""
-"È il primo pilastro del nostro carisma perché precede gli altri e in un certo senso li genera. La preghiera è invocare la presenza di Cristo tra noi, presenza che costruisce la fraternità; è l'intimità di ciascuno con Gesù Cristo, è l'alimento indispensabile per mantenere vivo il fuoco dell'amore vero che ci rende capaci di un'autentica vita fraterna e una vera accoglienza. ll nostro Istituto ha un ampio tempo di preghiera comunitaria che comprende un po' tutte le forme di preghiera cristiana.\n"
+"È il primo pilastro del nostro carisma perché precede gli altri e in un certo senso li genera. La preghiera è invocare la presenza di Cristo tra noi, presenza che costruisce la fraternità; è l'intimità di ciascuno con Gesù Cristo, è l'alimento indispensabile per mantenere vivo il fuoco dell'amore vero che ci rende capaci di un'autentica vita fraterna e una vera accoglienza. Il nostro Istituto ha un ampio tempo di preghiera comunitaria che comprende un po' tutte le forme di preghiera cristiana.\n"
 "\n"
-"- La **Celebrazione Eucaristica**, \"Fonte e culmine di tutta la via cristiana\" (LG 11) è per noi il vertice della preghiera comunitaria e il centro di tutto nostro bene spirituale;\n"
+"- La **Celebrazione Eucaristica**, \"Fonte e culmine di tutta la vita cristiana\" (LG 11) è per noi il vertice della preghiera comunitaria e il centro di tutto il nostro bene spirituale;\n"
 "- La **Liturgia delle Ore** scandisce il ritmo della nostra giornata santificando tutto il corso del giorno e della notte per mezzo della lode divina;\n"
 "- La **Preghiera notturna**, sull'esempio di Gesù Cristo e della maggior parte dei santi, è fondamentale per la vita del nostro Istituto;\n"
 "- Il **Santo Rosario** esprime il nostro culto speciale alla Vergine Madre di Dio e unisce la meditazione dei misteri della vita di Cristo e della Chiesa alla preghiera del cuore;\n"
@@ -726,6 +734,7 @@ msgstr "...o scaricale!"
 msgid "search"
 msgstr "Cerca"
 
+#. js-lingui-generated-id
 msgid "searchDescription"
 msgstr "Cerca canti, preghiere, riviste e molto altro in Ancillapp."
 
@@ -992,7 +1001,7 @@ msgstr "Canti"
 #: src/containers/home/home.component.ts:151
 #: src/containers/songs-list/songs-list.component.ts:349
 msgid "songsDescription"
-msgstr "Sfoglia il librone dei canti usato della Fraternità Francescana di Betania."
+msgstr "Sfoglia il librone dei canti usato dalla Fraternità Francescana di Betania."
 
 #. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:95

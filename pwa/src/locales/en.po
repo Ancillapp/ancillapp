@@ -13,27 +13,33 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:150
 msgid "actions"
 msgstr "Actions"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:129
 #: src/containers/home/home.component.ts:343
 msgid "appDescription"
-msgstr "Pray the daily prayers, sing the songs, and read the Ancilla Dominis of the Franciscan Fraternity of Bethany."
+msgstr "Pray the daily prayers, sing the songs, and browse the Ancilla Domini magazines of the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/site.webmanifest:2
 msgid "appName"
 msgstr "Ancillapp"
 
+#. js-lingui-generated-id
 #: src/site.webmanifest:3
 msgid "appShortName"
 msgstr "Ancillapp"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:116
 msgid "availableSeats"
 msgstr "Available seats"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-viewer/breviary-viewer.template.ts:21
 #: src/containers/home/home.template.ts:51
 #: src/containers/magazine-viewer/magazine-viewer.template.ts:23
@@ -45,22 +51,27 @@ msgstr "Available seats"
 msgid "back"
 msgstr "Back"
 
+#. js-lingui-generated-id
 #: src/containers/login/login.template.ts:84
 msgid "backToLogin"
 msgstr "Go back to login"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:129
 msgid "book"
 msgstr "Book"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:139
 msgid "bookedSeats"
 msgstr "Booked seats"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:227
 msgid "bookingCancellationConfirmation {0} {1} {2}"
-msgstr ""
+msgstr "Are you sure you want to cancel your booking for the Mass of the Fraternity of **{0}** on **{1}** at **{2}**?"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.component.ts:52
 #: src/containers/breviary-index/breviary-index.template.ts:32
 #: src/containers/breviary-placeholder/breviary-placeholder.component.ts:30
@@ -71,6 +82,7 @@ msgstr ""
 msgid "breviary"
 msgstr "Breviary"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:37
 msgid "breviaryAlternative"
 msgstr ""
@@ -82,174 +94,226 @@ msgstr ""
 "\n"
 "Thank you for your patience!"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.component.ts:56
 #: src/containers/breviary-placeholder/breviary-placeholder.component.ts:34
 #: src/containers/home/home.component.ts:140
 msgid "breviaryDescription"
-msgstr "Pray the Liturgy of the Hours with the optional memories remembered by the Franciscan Fraternity of Bethany."
+msgstr "Pray the Liturgy of the Hours with the optional memorials observed by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:36
 msgid "breviaryUnavailable"
 msgstr "Liturgy of the Hours unavailable"
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:71
 msgid "brotherlyLifePillarDescription"
-msgstr ""
+msgstr "Special attention is given to fraternal life. The Bethany of the Gospel was the home of Martha, Mary and Lazarus: two sisters and a brother who enjoyed the presence of Jesus of Nazareth and his friendship, lived in a family atmosphere. Our Bethany is the home of brothers and sisters who share the same life, invoking the presence of Christ every day. Fraternal life is the first setting for hospitality, which must be offered first of all to the brother and sister whom the Lord has placed beside us. It is the test of the consistency of Christian life, the sure setting in which to live out the love of God, and a mirror in which to see one's own failings and practice all the virtues. So \"brother\" and \"sister\" are not simply titles, but what we really are and what we are called to become among ourselves, among the people and for the Church. The witness of fraternal life becomes our first means of evangelization. It was Christ himself who said: \"By this everyone will know that you are my disciples, if you have love for one another\" (Jn 13:35)."
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:70
 msgid "brotherlyLifePillarTitle"
-msgstr ""
+msgstr "Fraternal life"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:39
 #: src/containers/liturgy-viewer/liturgy-viewer.template.ts:37
 msgid "cancel"
 msgstr "Cancel"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:203
 #: src/containers/holy-mass/holy-mass.template.ts:257
 msgid "cancelBooking"
 msgstr "Cancel booking"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:151
 msgid "category"
 msgstr "Category"
 
+#. js-lingui-generated-id
 #: src/containers/login/login.template.ts:55
 msgid "checkYourInbox"
 msgstr "Done! Check your inbox."
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:282
 #: src/containers/update-checker/update-checker.template.ts:75
 msgid "close"
 msgstr "Close"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:18
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:18
 #: src/containers/magazines-index/magazines-index.template.ts:20
 msgid "compline"
 msgstr "Compline"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-viewer/breviary-viewer.component.ts:31
 msgid "complineDescription {date}"
-msgstr "Pray the Compline of the day {date} with the optional memories remembered by the Franciscan Fraternity of Bethany."
+msgstr "Pray Compline for {date} with the optional memorials observed by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:38
 msgid "dark"
 msgstr "Dark"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:40
 msgid "darkHighContrast"
 msgstr "Dark (High Contrast)"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:39
 msgid "lightHighContrast"
 msgstr "Light (High Contrast)"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:37
 #: src/containers/liturgy-viewer/liturgy-viewer.template.ts:35
 msgid "date"
 msgstr "Date"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:122
 msgid "dayAlreadyBooked"
 msgstr "You've already booked some seats for this day."
 
+#. js-lingui-generated-id
 #: src/containers/magazines-list/magazines-list.template.ts:81
 #: src/containers/prayers-list/prayers-list.template.ts:73
 #: src/containers/songs-list/songs-list.template.ts:100
 msgid "dontAskAnymore"
-msgstr "Don't ask anymore"
+msgstr "Don't ask again"
 
+#. js-lingui-generated-id
 #: src/containers/update-checker/update-checker.template.ts:67
 msgid "dontShowAnymore"
-msgstr "Don't show anymore"
+msgstr "Don't show again"
 
+#. js-lingui-generated-id
 #: src/containers/prayer-viewer/prayer-viewer.template.ts:20
 msgid "english"
 msgstr "English"
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:44
 msgid "ffbInfoDescription"
 msgstr ""
+"The **Franciscan Fraternity of Bethany** is an Institute of Consecrated Life of diocesan right made up of brothers, both clerics and lay, and of sisters who consecrate themselves to God through the public vows of chastity, poverty and obedience.\n"
+"The charism of the Fraternity is expressed in **prayer** and **hospitality**, the distinctive elements of the Bethany of the Gospel, lived in a profound context of **fraternal life**. The Blessed Virgin Mary, who lived prayer and hospitality in perfect harmony, is the model to whom we look."
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:43
 msgid "ffbInfoTitle"
-msgstr ""
+msgstr "Franciscan Fraternity of Bethany"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:287
 msgid "filter"
 msgstr "Filter"
 
+#. js-lingui-generated-id
 #: src/containers/login/login.template.ts:85
 msgid "forgotPassword"
 msgstr "Forgot your password?"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.template.ts
 msgid "forToday"
 msgstr "For today"
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:60
 msgid "foundationDescription"
 msgstr ""
+"At their last meeting, in July 1968, St. Pio told him of the Lord's desire that he set out on the path to becoming a priest. Thus, on March 18, 1973, Brother Pancrazio was ordained a priest in Loreto.\n"
+"\n"
+"The Franciscan Fraternity of Bethany was founded in 1982 by Father Pancrazio. Initially established as the association \"Casa Betania\", in 1987 it was erected as a public association of the faithful by the Servant of God Antonio Bello, Bishop of the Diocese of Molfetta - Giovinazzo - Ruvo - Terlizzi. In 1992 Bishop Bello himself consulted the Holy See, requesting its erection as an Institute of Consecrated Life with the name Franciscan Fraternity of Bethany.\n"
+"\n"
+"With the authorization of the competent Vatican Congregation, on December 8, 1998, Solemnity of the Immaculate Conception, the new Bishop of the Diocese, Donato Negro, signed the decree recognizing the Fraternity as an Institute of Consecrated Life of diocesan right and approving its Constitutions ad experimentum.\n"
+"\n"
+"Fr. Pancrazio was Superior General for two terms: from 1999 to 2005, and from 2005 to 2011. From 2011 onwards he continued to live in the fraternity of Terlizzi, passing on to every brother and sister the spirit and charism of the Bethany of the Gospel. Fr. Pancrazio N. Gaudioso died on January 3, 2016."
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:55
 msgid "foundationPhrase"
-msgstr ""
+msgstr "Do not be so devoted to the activity of Martha that you forget the silence of Mary. May the Virgin Mother, who so well reconciles the one and the other role, be to you a sweet model and inspiration."
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:57
 msgid "foundationPhraseAuthor"
-msgstr ""
+msgstr "Padre Pio, Capuchin"
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:52
 msgid "founderAndFoundationTitle"
-msgstr ""
+msgstr "Our Founder and the foundation"
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:53
 msgid "founderDescription"
 msgstr ""
+"**Nicola Gaudioso**, in religion **Father Pancrazio**, was born in Bari on November 15, 1926, the last of six children. He entered the family of the Capuchin Friars Minor of Apulia at the age of thirteen, on December 10, 1939, received the religious habit as a lay brother on May 13, 1942, and professed his temporary vows on June 19, 1943 in Alessano (LE). On November 23, 1947 he made his perpetual profession in the Holy House of Loreto, where he had arrived the previous year to serve at the Shrine.\n"
+"\n"
+"From 1950 he was a spiritual son of St. Pio of Pietrelcina who, following a specific request of his, in 1959 wrote for him in his own hand, on the back of a holy card, a program of life that illuminated his spiritual life and became a prophecy of the charism of the future Franciscan Fraternity of Bethany (FFB):"
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:50
 msgid "franciscanSpiritualityDescription"
-msgstr ""
+msgstr "**St. Francis of Assisi**, by divine inspiration, imitating the life of Christ and his disciples, gave rise to a form of evangelical life that he called fraternity. For this reason he is for us an incomparable teacher of fraternal communion. Francis sees each brother as a gift from God, regardless of his human qualities. Every brother is a gift to be welcomed, a challenge from God to grow in the love and selfless giving that flow only from a humble heart. For us he is also a model of simplicity, which is the privileged path towards the union of man with God, the source of all fraternal communion and the medicine against every division. The beauty of the simple life and the richness of fraternal life, which find their highest expression in charitable care for the least of our brothers, are the precious legacy of the Franciscan tradition. From Francis we also draw the joy of the Gospel, that perfect joy, dear companion of the Seraphic Father, which becomes the shining witness of adherence to the Gospel."
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:49
 msgid "franciscanSpiritualityTitle"
-msgstr ""
+msgstr "Franciscan Spirituality"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:51
 #: src/containers/holy-mass/holy-mass.template.ts:146
 msgid "fraternity"
 msgstr "Fraternity"
 
+#. js-lingui-generated-id
 #: src/containers/prayer-viewer/prayer-viewer.template.ts:19
 #: src/containers/songs-list/songs-list.template.ts:143
 msgid "german"
 msgstr "German"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:286
 msgid "goToLogin"
 msgstr "Go to login page"
 
+#. js-lingui-generated-id
 #: src/containers/shell/shell.template.ts:35
 msgid "holyMass"
 msgstr "Holy Mass"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.component.ts:108
 msgid "holyMassDescription"
 msgstr "Book a place for the Holy Mass in one of the homes of the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:166
 msgid "holyMassToday"
 msgstr "Today's Holy Mass"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:179
 msgid "holyMassTomorrow"
 msgstr "Tomorrow's Holy Mass"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:192
 msgid "holyMassYesterday"
 msgstr "Yesterday's Holy Mass"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:122
 #: src/containers/home/home.component.ts:339
 #: src/containers/home/home.template.ts:83
@@ -257,18 +321,32 @@ msgstr "Yesterday's Holy Mass"
 msgid "home"
 msgstr "Home"
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:68
 msgid "hospitalityPillarDescription"
 msgstr ""
+"Christ is par excellence the witness of a welcoming God, and so hospitality is an indispensable way of being for the Christian. In Bethany Jesus is welcomed as Lord and Master, as a friend and as a brother. In that house He gives Himself and at the same time welcomes without reserve the gift of others (cf. Lk 10:38-42; Jn 11:1-44; 12:1-3). By sharing the different moments of our day, those who come to our Houses can find in prayer, in the sacraments and in fraternal life a true and life-giving encounter with Jesus.\n"
+"\n"
+"Our hospitality is for:\n"
+"\n"
+"- all those who seek God;\n"
+"- those who want to have a deeper experience of God;\n"
+"- those who are on a path of vocational discernment;\n"
+"- **priests** and **consecrated persons**, wearied and sometimes drained by their apostolic commitments, who wish to rediscover intimacy with the Master;\n"
+"- **families**, communities of life and love founded on the sacrament of Matrimony, who wish to rediscover the beauty and greatness of this vocation;\n"
+"- **young people** who feel lost; those who feel the need to withdraw spiritually from the frenzy of everyday life to spend some time in silence, especially at the feet of Jesus."
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:67
 msgid "hospitalityPillarTitle"
-msgstr ""
+msgstr "Hospitality"
 
+#. js-lingui-generated-id
 #: src/containers/update-checker/update-checker.template.ts:24
 msgid "ignore"
 msgstr "Ignore"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:238
 #: src/containers/info/info.component.ts:25
 #: src/containers/info/info.template.ts:27
@@ -276,70 +354,85 @@ msgstr "Ignore"
 msgid "info"
 msgstr "Info"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:245
 #: src/containers/info/info.component.ts:29
 msgid "infoDescription"
 msgstr "Find out more about Ancillapp and the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/login/login.component.ts:136
 msgid "invalidEmail"
-msgstr ""
+msgstr "The email address you entered is not valid."
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:11
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:11
 #: src/containers/magazines-index/magazines-index.template.ts:13
 msgid "invitatory"
 msgstr "Invitatory"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-viewer/breviary-viewer.component.ts:24
 msgid "invitatoryDescription {date}"
-msgstr "Pray the Invitatory of the day {date} with the optional memories remembered by the Franciscan Fraternity of Bethany."
+msgstr "Pray the Invitatory for {date} with the optional memorials observed by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/prayer-viewer/prayer-viewer.template.ts:17
 #: src/containers/songs-list/songs-list.template.ts:140
 msgid "italian"
 msgstr "Italian"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:59
 msgid "keepScreenActive"
 msgstr "Keep the screen active"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:43
 #: src/containers/songs-list/songs-list.template.ts:133
 msgid "language"
 msgstr "Language"
 
+#. js-lingui-generated-id
 #: src/containers/prayer-viewer/prayer-viewer.template.ts:18
 msgid "latin"
 msgstr "Latin"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:13
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:13
 #: src/containers/magazines-index/magazines-index.template.ts:15
 msgid "lauds"
 msgstr "Lauds"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-viewer/breviary-viewer.component.ts:26
 msgid "laudsDescription {date}"
-msgstr "Pray the Lauds of the day {date} with the optional memories remembered by the Franciscan Fraternity of Bethany."
+msgstr "Pray Lauds for {date} with the optional memorials observed by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:37
 msgid "light"
 msgstr "Light"
 
+#. js-lingui-generated-id
 #: src/containers/liturgy-viewer/liturgy-viewer.component.ts:67
 #: src/containers/liturgy-viewer/liturgy-viewer.template.ts:24
 msgid "liturgyOfTheDay"
 msgstr "Liturgy of the Day"
 
+#. js-lingui-generated-id
 #: src/containers/liturgy-viewer/liturgy-viewer.component.ts:70
 msgid "liturgyOfTheDayDescription {day}"
-msgstr "Read the readings from Scripture and the Gospel for the day {day}."
+msgstr "Read the readings and the Gospel for {day}."
 
+#. js-lingui-generated-id
 #: src/site.webmanifest:26
 msgid "liturgyOfTheHours"
 msgstr "Liturgy of the Hours"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:45
 #: src/containers/magazine-viewer/magazine-viewer.template.ts:30
 #: src/containers/prayer-viewer/prayer-viewer.template.ts:34
@@ -347,6 +440,7 @@ msgstr "Liturgy of the Hours"
 msgid "loading"
 msgstr "Loading…"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:216
 #: src/containers/login/login.component.ts:75
 #: src/containers/login/login.template.ts:29
@@ -355,31 +449,38 @@ msgstr "Loading…"
 msgid "login"
 msgstr "Login"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:223
 #: src/containers/login/login.component.ts:79
 msgid "loginDescription"
 msgstr "Log in to take advantage of the booking service for the Holy Masses of the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/login/login.template.ts:34
 msgid "loginOrRegister"
 msgstr "Login or register"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:283
 msgid "loginToBook"
-msgstr ""
+msgstr "Please log in to use the Holy Mass booking service."
 
+#. js-lingui-generated-id
 #: src/containers/shell/shell.template.ts:125
 msgid "logout"
 msgstr "Logout"
 
+#. js-lingui-generated-id
 #: src/containers/magazine-viewer/magazine-viewer.component.ts:78
 msgid "magazineDescription {name} {magazineType}"
-msgstr "Browse the volume {name} of the {magazineType} Franciscan Fraternity of Bethany."
+msgstr "Browse the {name} issue of the {magazineType} magazine of the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/magazines-list/magazines-list.template.ts:49
 msgid "magazineSpecial {date}"
 msgstr "Special issue of {date}"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:205
 #: src/containers/magazine-viewer/magazine-viewer.component.ts:72
 #: src/containers/magazines-index/magazines-index.component.ts:70
@@ -389,33 +490,40 @@ msgstr "Special issue of {date}"
 msgid "magazines"
 msgstr "Magazines"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:212
 #: src/containers/magazines-index/magazines-index.component.ts:74
 msgid "magazinesDescription"
 msgstr "Browse the magazines of the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/magazines-list/magazines-list.component.ts:96
 msgid "magazinesDescription {magazineType}"
-msgstr "Browse the {magazineType} volumes of the Franciscan Fraternity of Bethany."
+msgstr "Browse the {magazineType} magazines of the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:47
 msgid "marianSpiritualityDescription"
-msgstr ""
+msgstr "**Mary**, **Handmaid of the Lord**, is the sublime model of consecrated life and also the door that leads us into the mystery of Christ. The spirituality of our Fraternity is inspired by the immeasurable mystery of the Incarnation, which brings about God's plan of salvation, a plan that passed through Mary's fiat. Mary of Nazareth teaches us to reconcile the activity of Martha and the silence of Mary, showing us that they are not two roles set apart in time or separate from each other, but two roles that come together in the unity of a person's life: welcoming Jesus as God into my life. By welcoming God into her womb, the Blessed Virgin Mary welcomed all people; indeed, welcoming God in Jesus Christ was the condition for being able to welcome everyone else. Mary of Nazareth teaches us that Bethany is therefore not a symbol of generic hospitality, but the mystery of welcoming the person of Jesus Christ, and it is within this welcoming of Him that every other form of hospitality is justified, motivated, sustained and nourished."
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:46
 msgid "marianSpiritualityTitle"
-msgstr ""
+msgstr "Marian Spirituality"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:12
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:12
 #: src/containers/magazines-index/magazines-index.template.ts:14
 msgid "matins"
-msgstr "Matins"
+msgstr "Office of Readings"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-viewer/breviary-viewer.component.ts:25
 msgid "matinsDescription {date}"
-msgstr "Pray the Matins of the day {date} with the optional memories remembered by the Franciscan Fraternity of Bethany."
+msgstr "Pray the Office of Readings for {date} with the optional memorials observed by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:28
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:28
 #: src/containers/home/home.template.ts:79
@@ -430,26 +538,32 @@ msgstr "Pray the Matins of the day {date} with the optional memories remembered 
 msgid "menu"
 msgstr "Menu"
 
+#. js-lingui-generated-id
 #: src/containers/login/login.component.ts:92
 msgid "missingEmail"
-msgstr ""
+msgstr "Please enter an email address."
 
+#. js-lingui-generated-id
 #: src/containers/login/login.component.ts:97
 msgid "missingPassword"
-msgstr ""
+msgstr "Please enter a password."
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:73
 msgid "moreInfoWebsite {websiteUrl}"
-msgstr ""
+msgstr "For more information, visit {websiteUrl}"
 
+#. js-lingui-generated-id
 #: src/containers/magazines-list/magazines-list.template.ts:77
 msgid "newMagazineNotification {magazineType}"
-msgstr "Do you want to receive a notification every time a new {magazineType} is published?"
+msgstr "Do you want to receive a notification every time a new issue of {magazineType} is published?"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:124
 msgid "noHolyMassesAvailable"
 msgstr "No Holy Masses available for this day."
 
+#. js-lingui-generated-id
 #: src/containers/home/home.template.ts:88
 #: src/containers/magazines-list/magazines-list.template.ts:108
 #: src/containers/prayers-list/prayers-list.template.ts:101
@@ -457,59 +571,84 @@ msgstr "No Holy Masses available for this day."
 msgid "noResults"
 msgstr "No results"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:218
 msgid "noSeatsBooked"
 msgstr "You haven't booked any seats yet."
 
+#. js-lingui-generated-id
 #: src/containers/magazines-list/magazines-list.template.ts:87
 #: src/containers/prayers-list/prayers-list.template.ts:80
 #: src/containers/songs-list/songs-list.template.ts:107
 msgid "noThanks"
 msgstr "No, thanks"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:16
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:16
 #: src/containers/magazines-index/magazines-index.template.ts:18
 msgid "none"
 msgstr "None"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-viewer/breviary-viewer.component.ts:29
 msgid "noneDescription {date}"
-msgstr "Pray the None of the day {date} with the optional memories remembered by the Franciscan Fraternity of Bethany."
+msgstr "Pray None for {date} with the optional memorials observed by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/components/error-box/error-box.template.ts:14
 msgid "offlineError"
 msgstr "Oops! Looks like you're offline. Connect to the internet and try again."
 
+#. js-lingui-generated-id
 #: src/containers/home/home.template.ts:94
 msgid "peaceAndGood"
 msgstr "Peace and Good!"
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:62
 msgid "pillarsTitle"
-msgstr ""
+msgstr "The three pillars of the charism"
 
+#. js-lingui-generated-id
 #: src/containers/prayer-viewer/prayer-viewer.template.ts:21
 #: src/containers/songs-list/songs-list.template.ts:146
 msgid "portuguese"
 msgstr "Portuguese"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.template.ts:110
 msgid "prayDailyPrayers"
 msgstr "Pray the daily prayers"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.template.ts:98
 msgid "prayLiturgy"
 msgstr "Pray the Liturgy of the Hours"
 
+#. js-lingui-generated-id
+#: src/containers/prayer-viewer/prayer-viewer.component.ts
+msgid "prayerDescription {title}"
+msgstr "Pray the prayer \"{title}\" as it is prayed by the Franciscan Fraternity of Bethany."
+
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:65
 msgid "prayerPillarDescription"
 msgstr ""
+"It is the first pillar of our charism because it precedes the others and, in a certain sense, generates them. To pray is to invoke the presence of Christ among us, a presence that builds fraternity; it is the intimacy of each person with Jesus Christ; it is the indispensable nourishment that keeps alive the fire of true love, which makes us capable of authentic fraternal life and true hospitality. Our Institute devotes ample time to community prayer, which includes nearly all the forms of Christian prayer.\n"
+"\n"
+"- The **Eucharistic Celebration**, \"source and summit of the whole Christian life\" (LG 11), is for us the high point of community prayer and the center of all our spiritual good;\n"
+"- The **Liturgy of the Hours** marks the rhythm of our day, sanctifying the whole course of the day and night through divine praise;\n"
+"- **Prayer during the night**, following the example of Jesus Christ and of most of the saints, is fundamental to the life of our Institute;\n"
+"- The **Holy Rosary** expresses our special devotion to the Virgin Mother of God and unites meditation on the mysteries of the life of Christ and of the Church with the prayer of the heart;\n"
+"- **Eucharistic Adoration**, meditation on the **Word of God** and **spontaneous praise** are other forms present in our life of prayer."
 
+#. js-lingui-generated-id
 #: src/containers/info/info.template.ts:64
 msgid "prayerPillarTitle"
-msgstr ""
+msgstr "Prayer"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:155
 #: src/containers/prayer-viewer/prayer-viewer.component.ts:70
 #: src/containers/prayers-list/prayers-list.component.ts:139
@@ -518,59 +657,73 @@ msgstr ""
 msgid "prayers"
 msgstr "Prayers"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:162
 #: src/containers/prayers-list/prayers-list.component.ts:143
 msgid "prayersDescription"
 msgstr "Pray the daily prayers prayed by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/prayers-list/prayers-list.template.ts:68
 msgid "prayersDownload"
 msgstr "Do you want to download all the prayers to be able to consult them offline?"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.template.ts:122
 msgid "readFraternityMagazines"
 msgstr "Read the magazines of the Fraternity"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.template.ts:116
 msgid "readLiturgyOfTheDay"
 msgstr "Read the Liturgy of the Day"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:54
 msgid "readLiturgyOfTheDay {day}"
-msgstr "Read the Liturgy of the Day {day}"
+msgstr "Read the Liturgy of the Day for {day}"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:278
 msgid "resendVerificationEmail"
-msgstr ""
+msgstr "Resend verification email"
 
+#. js-lingui-generated-id
 #: src/containers/login/login.template.ts:48
 msgid "resetPassword"
 msgstr "Reset password"
 
+#. js-lingui-generated-id
 #: src/site.webmanifest:59
 msgid "screenshot1Description"
 msgstr "Ancillapp - Complete application!"
 
+#. js-lingui-generated-id
 #: src/site.webmanifest:66
 msgid "screenshot2Description"
 msgstr "Ancillapp - Menu"
 
+#. js-lingui-generated-id
 #: src/site.webmanifest:73
 msgid "screenshot3Description"
 msgstr "Sing and Pray with the Fraternity!"
 
+#. js-lingui-generated-id
 #: src/site.webmanifest:80
 msgid "screenshot4Description"
 msgstr "Dark theme available!"
 
+#. js-lingui-generated-id
 #: src/site.webmanifest:87
 msgid "screenshot5Description"
 msgstr "Read the official magazines!"
 
+#. js-lingui-generated-id
 #: src/site.webmanifest:94
 msgid "screenshot6Description"
 msgstr "...or download them!"
 
+#. js-lingui-generated-id
 #: src/containers/prayers-list/prayers-list.template.ts:45
 #: src/containers/prayers-list/prayers-list.template.ts:57
 #: src/containers/prayers-list/prayers-list.template.ts:63
@@ -581,29 +734,35 @@ msgstr "...or download them!"
 msgid "search"
 msgstr "Search"
 
+#. js-lingui-generated-id
 msgid "searchDescription"
 msgstr "Search songs, prayers, magazines and more in Ancillapp."
 
+#. js-lingui-generated-id
 #: src/containers/home/home.template.ts:59
 #: src/containers/home/home.template.ts:64
 #: src/containers/home/home.template.ts:69
 msgid "searchInAncillapp"
 msgstr "Search in Ancillapp"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:69
 #: src/containers/holy-mass/holy-mass.template.ts:149
 msgid "seats"
 msgstr "Seats"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:38
 #: src/containers/liturgy-viewer/liturgy-viewer.template.ts:36
 msgid "set"
 msgstr "Set"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:126
 msgid "setFilters"
 msgstr "Set filters"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:227
 #: src/containers/settings/settings.component.ts:50
 #: src/containers/settings/settings.template.ts:24
@@ -611,181 +770,225 @@ msgstr "Set filters"
 msgid "settings"
 msgstr "Settings"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:234
 #: src/containers/settings/settings.component.ts:54
 msgid "settingsDescription"
 msgstr "Customize Ancillapp by changing its theme or its language."
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:15
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:15
 #: src/containers/magazines-index/magazines-index.template.ts:17
 msgid "sext"
 msgstr "Sext"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-viewer/breviary-viewer.component.ts:28
 msgid "sextDescription {date}"
-msgstr "Pray the Sext of the day {date} with the optional memories remembered by the Franciscan Fraternity of Bethany."
+msgstr "Pray Sext for {date} with the optional memorials observed by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/components/share-fab/share-fab.template.ts:11
 msgid "share"
 msgstr "Share"
 
+#. js-lingui-generated-id
 #: src/containers/magazine-viewer/magazine-viewer.template.ts:52
 msgid "shareMagazineText {magazineType}"
-msgstr "Take a look at this {magazineType}!"
+msgstr "Take a look at this issue of {magazineType}!"
 
+#. js-lingui-generated-id
 #: src/containers/prayer-viewer/prayer-viewer.template.ts:92
 msgid "sharePrayerText"
 msgstr "Take a look at this prayer!"
 
+#. js-lingui-generated-id
 #: src/containers/song-viewer/song-viewer.template.ts:63
 msgid "shareSongText"
 msgstr "Take a look at this song!"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:73
 msgid "showChangelog"
 msgstr "Show changelog"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.template.ts:104
 msgid "singFraternitySongs"
 msgstr "Sing the Fraternity songs"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:233
 msgid "songCategoryAdvent"
-msgstr ""
+msgstr "Advent"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:185
 msgid "songCategoryAmen"
-msgstr ""
+msgstr "Amen"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:182
 msgid "songCategoryAnamnesis"
-msgstr ""
+msgstr "Anamnesis"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:228
 msgid "songCategoryAnimation"
-msgstr ""
+msgstr "Joyful Songs"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:269
 msgid "songCategoryBenedictus"
-msgstr ""
+msgstr "Benedictus"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:258
 msgid "songCategoryCanonsAndRefrains"
-msgstr ""
+msgstr "Canons and Refrains"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:275
 msgid "songCategoryCanticles"
-msgstr ""
+msgstr "Canticles"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:238
 msgid "songCategoryChristmas"
-msgstr ""
+msgstr "Christmas"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:173
 msgid "songCategoryCreed"
-msgstr ""
+msgstr "Creed"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:205
 msgid "songCategoryEntrance"
-msgstr ""
+msgstr "Entrance"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:214
 msgid "songCategoryEucharist"
-msgstr ""
+msgstr "Communion"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:199
 msgid "songCategoryFranciscans"
-msgstr ""
+msgstr "Franciscan Songs"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:167
 msgid "songCategoryGlory"
-msgstr ""
+msgstr "Gloria"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:253
 msgid "songCategoryGregorians"
-msgstr ""
+msgstr "Gregorian Chants"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:170
 msgid "songCategoryHallelujah"
-msgstr ""
+msgstr "Alleluia"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:179
 msgid "songCategoryHoly"
-msgstr ""
+msgstr "Sanctus"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:208
 msgid "songCategoryHolySpirit"
-msgstr ""
+msgstr "Holy Spirit"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:248
 msgid "songCategoryHymns"
-msgstr ""
+msgstr "Hymns"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:164
 msgid "songCategoryKyrie"
-msgstr ""
+msgstr "Kyrie"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:191
 msgid "songCategoryLambOfGod"
-msgstr ""
+msgstr "Lamb of God"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:243
 msgid "songCategoryLent"
-msgstr ""
+msgstr "Lent"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:272
 msgid "songCategoryMagnificat"
-msgstr ""
+msgstr "Magnificat"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:220
 msgid "songCategoryMarians"
-msgstr ""
+msgstr "Marian Songs"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:176
 msgid "songCategoryOffertory"
-msgstr ""
+msgstr "Offertory"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:223
 msgid "songCategoryOtherSongs"
-msgstr ""
+msgstr "Other Songs"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:188
 msgid "songCategoryOurFather"
-msgstr ""
+msgstr "Our Father"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:202
 msgid "songCategoryPraiseAndFarewell"
-msgstr ""
+msgstr "Praise and Recessional"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:217
 msgid "songCategorySimplePrayer"
-msgstr ""
+msgstr "Prayer of St. Francis"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:266
 msgid "songCategoryVeniCreator"
-msgstr ""
+msgstr "Veni Creator"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:211
 msgid "songCategoryWorship"
-msgstr ""
+msgstr "Praise"
 
+#. js-lingui-generated-id
 #: src/containers/song-viewer/song-viewer.component.ts:90
 msgid "songDescription {title}"
 msgstr "Sing the song \"{title}\" as it is sung by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:263
 msgid "songMacroCategoryLiturgyOfTheHours"
-msgstr ""
+msgstr "Liturgy of the Hours"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:161
 msgid "songMacroCategoryOrdinariumMissae"
-msgstr ""
+msgstr "Ordinary of the Mass"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:196
 msgid "songMacroCategorySongs"
-msgstr ""
+msgstr "Songs"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:144
 #: src/containers/shell/shell.template.ts:32
 #: src/containers/song-viewer/song-viewer.component.ts:73
@@ -794,33 +997,40 @@ msgstr ""
 msgid "songs"
 msgstr "Songs"
 
+#. js-lingui-generated-id
 #: src/containers/home/home.component.ts:151
 #: src/containers/songs-list/songs-list.component.ts:349
 msgid "songsDescription"
-msgstr "Browse the songs booklet used by the Franciscan Fraternity of Bethany."
+msgstr "Browse the songbook used by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:95
 msgid "songsDownload"
 msgstr "Do you want to download all the songs to be able to consult them offline?"
 
+#. js-lingui-generated-id
 #: src/containers/magazines-list/magazines-list.template.ts:93
 #: src/containers/prayers-list/prayers-list.template.ts:87
 #: src/containers/songs-list/songs-list.template.ts:114
 msgid "sure"
 msgstr "Sure!"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-viewer/breviary-viewer.component.ts:97
 msgid "switchAlternative"
 msgstr "Switch alternative"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:53
 msgid "switchToNumericKeyboard"
 msgstr "Switch to numeric keyboard"
 
+#. js-lingui-generated-id
 #: src/containers/songs-list/songs-list.template.ts:52
 msgid "switchToTextKeyboard"
 msgstr "Switch to text keyboard"
 
+#. js-lingui-generated-id
 #: src/containers/magazines-list/magazines-list.template.ts:159
 #: src/containers/prayer-viewer/prayer-viewer.template.ts:101
 #: src/containers/prayers-list/prayers-list.template.ts:128
@@ -829,140 +1039,173 @@ msgstr "Switch to text keyboard"
 msgid "syncInProgress"
 msgstr "Sync in progress…"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:36
 msgid "system"
 msgstr "System"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:14
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:14
 #: src/containers/magazines-index/magazines-index.template.ts:16
 msgid "terce"
 msgstr "Terce"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-viewer/breviary-viewer.component.ts:27
 msgid "terceDescription {date}"
-msgstr "Pray the Terce of the day {date} with the optional memories remembered by the Franciscan Fraternity of Bethany."
+msgstr "Pray Terce for {date} with the optional memorials observed by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts:30
 msgid "theme"
 msgstr "Theme"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:99
 #: src/containers/holy-mass/holy-mass.template.ts:148
 msgid "time"
 msgstr "Time"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.component.ts:334
 msgid "tooManyVerificationRequests"
-msgstr ""
+msgstr "You have requested too many verification emails, please try again later."
 
+#. js-lingui-generated-id
 #: src/components/error-box/error-box.template.ts:20
 msgid "tryAgain"
 msgstr "Try again"
 
+#. js-lingui-generated-id
 #: src/components/error-box/error-box.template.ts:15
 #: src/containers/login/login.component.ts:142
 msgid "unexpectedError"
 msgstr "An unexpected error occurred, please try again later."
 
+#. js-lingui-generated-id
 #: src/containers/update-checker/update-checker.template.ts:20
 msgid "updateAvailable"
 msgstr "Update available!"
 
+#. js-lingui-generated-id
 #: src/containers/update-checker/update-checker.template.ts:30
 msgid "updateNow"
 msgstr "Update now"
 
+#. js-lingui-generated-id
 #: src/containers/holy-mass/holy-mass.template.ts:269
 msgid "verifyEmailToBook"
-msgstr ""
+msgstr "Please verify your email address to use the Holy Mass booking service."
 
+#. js-lingui-generated-id
 #: src/containers/breviary-index/breviary-index.template.ts:17
 #: src/containers/breviary-placeholder/breviary-placeholder.template.ts:17
 #: src/containers/magazines-index/magazines-index.template.ts:19
 msgid "vespers"
 msgstr "Vespers"
 
+#. js-lingui-generated-id
 #: src/containers/breviary-viewer/breviary-viewer.component.ts:30
 msgid "vespersDescription {date}"
-msgstr "Pray the Vespers of the day {date} with the optional memories remembered by the Franciscan Fraternity of Bethany."
+msgstr "Pray Vespers for {date} with the optional memorials observed by the Franciscan Fraternity of Bethany."
 
+#. js-lingui-generated-id
 #: src/containers/update-checker/update-checker.template.ts:64
 msgid "viewFullChangelog"
 msgstr "View full changelog"
 
+#. js-lingui-generated-id
 #: src/containers/login/login.component.ts:139
 msgid "wrongPassword"
-msgstr ""
+msgstr "The password you entered is incorrect."
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsAppearance"
 msgstr "Appearance"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsThemeDescription"
 msgstr "Set automatically based on system preference"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsEnableHighContrast"
 msgstr "Enable high contrast"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsEnableHighContrastDescription"
 msgstr "Automatically uses a high-contrast palette for the selected theme"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsTextSize"
 msgstr "Text size"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsLanguageDescription"
 msgstr "Choose the language used across the app"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsTextSizeDescription"
 msgstr "Adjust the reading size used throughout the app"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsReading"
 msgstr "Reading"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsKeepScreenActiveDescription"
 msgstr "Prevent screen lock while reading or praying"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsShowChangelogDescription"
 msgstr "Show what's new after app updates"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsData"
 msgstr "Data"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsOfflineContent"
 msgstr "Offline content"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsManage"
 msgstr "Manage"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsClearCache"
 msgstr "Clear cache"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsClearCacheDescription"
 msgstr "Remove temporary downloaded data"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.template.ts
 msgid "settingsClear"
 msgstr "Clear"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.component.ts
 msgid "settingsStorageUsageUnavailable"
 msgstr "Storage usage unavailable"
 
+#. js-lingui-generated-id
 #: src/containers/settings/settings.component.ts
 msgid "settingsMbDownloadedSuffix"
 msgstr "MB downloaded"
