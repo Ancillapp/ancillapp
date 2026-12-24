@@ -19,7 +19,7 @@
 ## 2.1.0 (2022-09-22)
 
 - Added link to changelog on app version click
-  in the Informations page
+  in the Info page
 
 ## 2.0.0 (2022-09-21)
 
@@ -55,7 +55,7 @@
 
 ## 1.2.0 (2020-08-16)
 
-- Added Ancilla Dominis list caching to be able to view it while offline
+- Added Ancilla Domini list caching to be able to view it while offline
 
 ## 1.1.0 (2020-08-09)
 

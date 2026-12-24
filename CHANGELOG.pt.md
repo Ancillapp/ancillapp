@@ -8,9 +8,9 @@
 
 - Adicionada a possibilidade de filtrar canções também por macrocategoria
 - Adicionado suporte para a categoria de canções Veni Creator
-- Agora detecção automática do idioma padrão das orações é mais preciso
-- As orações são agora ordenadas alfabeticamente de acordo com sua tradução
-  e acrescentou a possibilidade de filtrá-los através pesquisa
+- Agora a detecção automática do idioma padrão das orações é mais precisa
+- As orações são agora ordenadas alfabeticamente de acordo com seu título
+  traduzido e foi adicionada a possibilidade de filtrá-las através da pesquisa
 - Dentro da exibição de uma oração, é agora possível
   compartilhar facilmente um link direto com outros usuários
 
@@ -23,7 +23,7 @@
 
 - Adicionado suporte total para a língua portuguesa
 - Adicionado suporte de categorias para canções
-- Adicionado suporte para a nova versão do songbook italiano
+- Adicionado suporte para a nova versão do livro de canções italiano
 - Adicionado suporte para acordes e partituras dentro das canções
   (nota: os acordes e as partituras serão adicionados às várias canções ao longo do tempo)
 - Adicionada a revista #sempreconnessi
@@ -32,7 +32,7 @@
 
 ## 1.7.0 (26/01/2021)
 
-- Acrescentou a capacidade de exibir orações em diferentes idiomas
+- Adicionada a possibilidade de exibir orações em diferentes idiomas
 
 ## 1.6.0 (20/08/2020)
 
@@ -49,11 +49,11 @@
 ## 1.3.0 (18/08/2020)
 
 - Pesquisa global adicionada na página inicial
-- Adicionada uma opção para manter a tela ativa enquanto usa Ancillapp
+- Adicionada uma opção para manter a tela ativa enquanto usa o Ancillapp
 
 ## 1.2.0 (16/08/2020)
 
-- Adicionado o cache da lista de Domínios Ancilla para que ela possa ser exibida também offline
+- Adicionado o cache da lista de Ancilla Domini para que ela possa ser exibida também offline
 
 ## 1.1.0 (09/08/2020)
 
@@ -67,4 +67,4 @@
 ## 1.0.0 (11/07/2020)
 
 - Modernização completa da GUI
-- Manuseio adicional de traduções via [POEditor](https://poeditor.com)
+- Adicionado o gerenciamento das traduções via [POEditor](https://poeditor.com)
