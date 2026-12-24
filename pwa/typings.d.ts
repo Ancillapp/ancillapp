@@ -35,9 +35,9 @@ declare module 'hyperlist' {
 }
 
 declare module '*.po' {
-  import type { CompiledMessage } from '@lingui/core/cjs/i18n';
+  import type { Messages } from '@lingui/core';
 
-  const content: { messages: Record<string, CompiledMessage> };
+  const content: { messages: Messages };
   export default content;
 }
 

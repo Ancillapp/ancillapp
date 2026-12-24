@@ -5,7 +5,7 @@ import path from 'path';
 import gs from 'gs';
 import { spawn } from 'child-process-promise';
 import { promises as fs } from 'fs';
-import { firebase } from '../helpers/firebase';
+import { storage } from '../helpers/firebase';
 
 const execGs = (gsInstance: any) =>
   new Promise<void>((resolve, reject) =>
@@ -32,7 +32,7 @@ export const processAncilla = onObjectFinalized(
       return;
     }
 
-    const bucket = firebase.storage().bucket(bucketName.value());
+    const bucket = storage.bucket(bucketName.value());
     const ancillaName = path.basename(object.name, '.pdf');
     const tmpFileIn = path.resolve(os.tmpdir(), `${ancillaName}_raw.pdf`);
     const tmpFileOut = path.resolve(os.tmpdir(), `${ancillaName}.pdf`);

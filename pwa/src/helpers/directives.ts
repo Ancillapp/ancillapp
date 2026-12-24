@@ -74,6 +74,12 @@ const getParagraphClass = (type: string): string => {
   return '';
 };
 
+// The parser takes every line of words starting with A-G for chords, which are
+// hidden (e.g. "Amen."), and drops the "x2" at the end of a line. A zero-width
+// space before them prevents it.
+const misparsedLyricsRegex =
+  /^(?!\s*(?:[A-G][#b]?(?:m|maj|min|dim|aug|sus|add|\d)*(?:\/[A-G][#b]?)?(?:\s+|$))+$)(?=[^\S\n]*(?:[A-G]|Do|Re|Mi|Fa|Sol|La|Si))|\b(?=[xX]\d+\s*$)/gm;
+
 const parseSections = (rawString: string): SongSection[] => {
   const sections = rawString.split('```').filter(Boolean);
   return sections.map((section) => {
@@ -85,7 +91,9 @@ const parseSections = (rawString: string): SongSection[] => {
     }
     try {
       // The parser keeps the parsed song in its state, so it can't be shared
-      const parsedSong = new UltimateGuitarParser().parse(section);
+      const parsedSong = new UltimateGuitarParser().parse(
+        section.replace(misparsedLyricsRegex, '\u200B'),
+      );
       return {
         type: 'ug',
         content: parsedSong,
@@ -117,7 +125,7 @@ const formatSong = (rawString: string, enableChords = false): string => {
     switch (section.type) {
       case 'ug': {
         const formattedSong: string = songsFormatter.format(section.content);
-        songsTemplate.innerHTML = formattedSong.trim();
+        songsTemplate.innerHTML = formattedSong.replaceAll('\u200B', '').trim();
         const element = songsTemplate.content.firstChild as HTMLDivElement;
         element.classList.add('ug');
         const paragraphs = Array.from(element.querySelectorAll('.paragraph'));

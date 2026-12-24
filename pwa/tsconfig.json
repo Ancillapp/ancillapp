@@ -6,7 +6,8 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "useDefineForClassFields": false,
-    "lib": ["esnext", "dom", "dom.iterable", "webworker"]
+    "lib": ["esnext", "dom", "dom.iterable", "webworker"],
+    "types": ["facebook-js-sdk"]
   },
-  "include": ["src", "vite-plugins", "typings.d.ts", "vite.config.ts"]
+  "include": ["src", "vite-plugins", "typings.d.ts", "vite.config.mts"]
 }

@@ -1,5 +1,4 @@
-import firebase from 'firebase-admin';
+import { initializeApp } from 'firebase-admin/app';
+import { getStorage } from 'firebase-admin/storage';
 
-firebase.initializeApp();
-
-export { firebase };
+export const storage = getStorage(initializeApp());

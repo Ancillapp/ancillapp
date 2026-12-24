@@ -9,6 +9,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import autoprefixer from 'autoprefixer';
 import postcssPresetEnv from 'postcss-preset-env';
 import cssnano from 'cssnano';
+import advancedPreset from 'cssnano/presets/advanced';
 import { createHtmlPlugin } from 'vite-plugin-html';
 import { changelog } from './vite-plugins/changelog';
 import { litCss } from './vite-plugins/lit-css';
@@ -32,13 +33,8 @@ export default defineConfig(({ mode }) => ({
         postcssPresetEnv(),
         autoprefixer(),
         cssnano({
-          preset: [
-            'advanced',
-            {
-              autoprefixer: false,
-              zindex: false,
-            },
-          ],
+          preset: advancedPreset,
+          disable: ['zindex'],
         }),
       ],
     },
