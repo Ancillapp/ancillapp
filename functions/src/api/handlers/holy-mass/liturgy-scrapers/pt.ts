@@ -25,9 +25,8 @@ export const scrapeLiturgy = async (date: Date): Promise<LiturgyContent> => {
   const { document } = window;
 
   const main = document.querySelector('div[role="main"]');
-  const body = main?.querySelector('.ui-body:nth-of-type(2)');
-  const liturgicalColorLink = body
-    ?.querySelector('center:first-child img')
+  const liturgicalColorLink = main
+    ?.querySelector('center img')
     ?.getAttribute('src');
   const liturgicalColor = liturgicalColorLink
     ?.slice(
@@ -35,8 +34,11 @@ export const scrapeLiturgy = async (date: Date): Promise<LiturgyContent> => {
       liturgicalColorLink.lastIndexOf('.'),
     )
     .toLowerCase();
-  const [, content] = body?.innerHTML.split('<hr>') || [];
-  const [, ...sections] = content?.split('<b>') || [];
+  const [, content] = main?.innerHTML.split('<hr>') || [];
+  const [, ...sections] =
+    !content || content.includes('Content not found')
+      ? []
+      : content.split('<b>');
 
   return {
     color: liturgicalColor

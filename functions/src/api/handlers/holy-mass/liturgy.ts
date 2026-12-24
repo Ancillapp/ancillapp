@@ -52,6 +52,8 @@ export const getLiturgy: RequestHandler<
   const cachedHolyMass = await holyMassesCollection.findOne({
     date: parsedDate,
     language,
+    // Some empty liturgies have been stored in the past
+    'content.sections.0': { $exists: true },
   });
 
   if (cachedHolyMass) {
@@ -61,11 +63,13 @@ export const getLiturgy: RequestHandler<
 
   const scrape = liturgyLanguageToScraperMap[language];
   const content = await scrape(parsedDate);
-  await holyMassesCollection.insertOne({
-    date: parsedDate,
-    language,
-    content,
-    createdAt: new Date(),
-  });
+  // The liturgy may be published later, so don't store it if it's empty
+  if (content.sections.length > 0) {
+    await holyMassesCollection.replaceOne(
+      { date: parsedDate, language },
+      { date: parsedDate, language, content, createdAt: new Date() },
+      { upsert: true },
+    );
+  }
   res.json(content);
 };
