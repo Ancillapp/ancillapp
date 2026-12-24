@@ -1,4 +1,4 @@
-const lighthouse = require('lighthouse');
+const lighthouse = require('lighthouse').default;
 const puppeteer = require('puppeteer');
 
 const {
