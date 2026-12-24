@@ -1,6 +1,6 @@
 {
   "functions": {
-    "runtime": "nodejs22"
+    "runtime": "nodejs24"
   },
   "hosting": {
     "site": "ffb-ancillapp",
