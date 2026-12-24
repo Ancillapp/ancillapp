@@ -74,11 +74,26 @@ const getParagraphClass = (type: string): string => {
   return '';
 };
 
-// The parser takes every line of words starting with A-G for chords, which are
-// hidden (e.g. "Amen."), and drops the "x2" at the end of a line. A zero-width
-// space before them prevents it.
-const misparsedLyricsRegex =
-  /^(?!\s*(?:[A-G][#b]?(?:m|maj|min|dim|aug|sus|add|\d)*(?:\/[A-G][#b]?)?(?:\s+|$))+$)(?=[^\S\n]*(?:[A-G]|Do|Re|Mi|Fa|Sol|La|Si))|\b(?=[xX]\d+\s*$)/gm;
+// The parser takes the lines of words starting with A-G for chords, which are
+// hidden (e.g. "Amen."), turns notes like "[Bridge]" into headings and drops the
+// "x2" at the end of a line. Swapping their first letter with a private
+// character until the song gets formatted prevents it.
+const misparsedLettersRegex =
+  /(^(?!\s*(?:[A-G][#b]?(?:m|maj|min|dim|aug|sus|add|\d)*(?:\/[A-G][#b]?)?(?:\s+|$))+$)[^\S\n]*\[?|\b(?=[xX]\d+\s*$))([A-Za-z])/gm;
+
+const PRIVATE_USE_AREA = 0xe000;
+
+const maskLetters = (str: string) =>
+  str.replace(
+    misparsedLettersRegex,
+    (_, start: string, letter: string) =>
+      start + String.fromCharCode(letter.charCodeAt(0) + PRIVATE_USE_AREA),
+  );
+
+const unmaskLetters = (str: string) =>
+  str.replace(/[\ue041-\ue07a]/g, (letter) =>
+    String.fromCharCode(letter.charCodeAt(0) - PRIVATE_USE_AREA),
+  );
 
 const parseSections = (rawString: string): SongSection[] => {
   const sections = rawString.split('```').filter(Boolean);
@@ -91,9 +106,7 @@ const parseSections = (rawString: string): SongSection[] => {
     }
     try {
       // The parser keeps the parsed song in its state, so it can't be shared
-      const parsedSong = new UltimateGuitarParser().parse(
-        section.replace(misparsedLyricsRegex, '\u200B'),
-      );
+      const parsedSong = new UltimateGuitarParser().parse(maskLetters(section));
       return {
         type: 'ug',
         content: parsedSong,
@@ -125,7 +138,7 @@ const formatSong = (rawString: string, enableChords = false): string => {
     switch (section.type) {
       case 'ug': {
         const formattedSong: string = songsFormatter.format(section.content);
-        songsTemplate.innerHTML = formattedSong.replaceAll('\u200B', '').trim();
+        songsTemplate.innerHTML = unmaskLetters(formattedSong).trim();
         const element = songsTemplate.content.firstChild as HTMLDivElement;
         element.classList.add('ug');
         const paragraphs = Array.from(element.querySelectorAll('.paragraph'));
