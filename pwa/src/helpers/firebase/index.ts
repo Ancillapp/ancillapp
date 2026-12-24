@@ -18,7 +18,7 @@ export const logEvent = async (
     console.info(`Name: ${eventName}`);
 
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { offline, ...filteredParams } = eventParams as Record<
+    const { offline, ...filteredParams } = (eventParams ?? {}) as Record<
       string,
       unknown
     >;
