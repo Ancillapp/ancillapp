@@ -18,7 +18,7 @@
     },
     "functions": {
       "name": "@ancillapp/functions",
-      "version": "2.3.0",
+      "version": "3.0.0",
       "dependencies": {
         "child-process-promise": "^2.2.1",
         "cors": "^2.8.6",
@@ -47,7 +47,7 @@
     },
     "pwa": {
       "name": "@ancillapp/pwa",
-      "version": "2.3.0",
+      "version": "3.0.0",
       "dependencies": {
         "@easy-worker/core": "^0.2.1",
         "@lingui/core": "^6.13.0",

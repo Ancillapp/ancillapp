@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.0 (24/12/2026)
+
+- Rinnovato l'aspetto di tutta l'app
+- Migliorata l'esperienza su smartphone, con le pagine principali sempre
+  a portata di mano in fondo allo schermo
+- Aggiunta una pagina di ricerca per cercare canti, preghiere e riviste
+  in un unico posto
+- Aggiunte le opzioni per cambiare la dimensione del testo e per aumentare
+  il contrasto
+- Corretti alcuni canti a cui mancavano delle parole
+- Completate e migliorate le traduzioni
+
 ## 2.3.0 (08/10/2022)
 
 - Aggiunto il supporto sperimentale per la Liturgia del Giorno

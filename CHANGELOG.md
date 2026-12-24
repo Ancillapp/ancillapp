@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.0 (2026-12-24)
+
+- Revamped the look of the whole app
+- Improved the experience on mobile, with the main pages always at hand
+  at the bottom of the screen
+- Added a search page to look for songs, prayers and magazines in one place
+- Added options to change the text size and to increase the contrast
+- Fixed some songs that were missing a few words
+- Completed and improved the translations
+
 ## 2.3.0 (2022-10-08)
 
 - Added experimental support for the Liturgy of the Day

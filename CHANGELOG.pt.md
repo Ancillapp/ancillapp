@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.0.0 (24/12/2026)
+
+- Renovada a aparência de todo o aplicativo
+- Melhorada a experiência no celular, com as páginas principais sempre à mão
+  na parte inferior da tela
+- Adicionada uma página de pesquisa para procurar canções, orações e revistas
+  em um só lugar
+- Adicionadas opções para alterar o tamanho do texto e aumentar o contraste
+- Corrigidas algumas canções em que faltavam palavras
+- Completadas e melhoradas as traduções
+
 ## 2.3.0 (08/10/2022)
 
 - Adicionado suporte experimental para a Liturgia do Dia

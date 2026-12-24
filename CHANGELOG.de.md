@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.0.0 (24/12/2026)
+
+- Das Aussehen der gesamten App wurde erneuert
+- Die Nutzung auf dem Smartphone wurde verbessert: Die wichtigsten Seiten
+  sind jetzt immer am unteren Bildschirmrand griffbereit
+- Suchseite hinzugefügt, um Lieder, Gebete und Zeitschriften an einem Ort
+  zu durchsuchen
+- Optionen hinzugefügt, um die Textgröße zu ändern und den Kontrast zu erhöhen
+- Einige Lieder korrigiert, in denen ein paar Wörter fehlten
+- Übersetzungen vervollständigt und verbessert
+
 ## 2.3.0 (08/10/2022)
 
 - Experimentelle Unterstützung für die Liturgie des Tages hinzugefügt
