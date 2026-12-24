@@ -69,7 +69,7 @@ const auditPage = async (port, url) => {
 
 module.exports = async () => {
   process.stdout.write('Starting Chrome...\n');
-  const chrome = await puppeteer.launch();
+  const chrome = await puppeteer.launch({ args: ['--no-sandbox'] });
   const { port } = new URL(chrome.wsEndpoint());
 
   const results = await configs.reduce(
